@@ -1,0 +1,4 @@
+interface:
+  display_name: "Be delusional"
+  short_description: "Rewrite a request with a more ambitious, testable target"
+  default_prompt: "Use $be-delusional to rewrite my request with a more ambitious target, a hard invariant, and a verification bar."

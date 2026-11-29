@@ -13,6 +13,7 @@ bunx skills add https://github.com/mrk-us/skills
 | Skill | Description |
 | --- | --- |
 | [add-component-reference](add-component-reference/SKILL.md) | Add self-contained UI or animation examples to the components-reference gallery, including registration and reusable agent prompts. |
+| [be-delusional](be-delusional/SKILL.md) | Rewrite a request with an order-of-magnitude target, a hard invariant, and a measurable verification bar. |
 | [blast-radius](blast-radius/SKILL.md) | Trace what a change could break beyond the diff and verify the key safety assumption by running real code. |
 | [choose-library](choose-library/SKILL.md) | Choose preferred libraries for web and app development, including UI, state, data fetching, animation, and AI. |
 | [clean-copy](clean-copy/SKILL.md) | Cut redundant labels, unnecessary hints, and fixed-bug warnings when writing or reviewing interface copy. |
