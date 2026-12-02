@@ -2,12 +2,12 @@
 name: wrap-up
 description: >-
   Clean up task worktrees, branches, and local servers, and synchronize the local
-  checkout when the user asks to wrap up or sync local.
+  checkout when the user asks to wrap up, clean up, or sync local.
 ---
 
 # Wrap up
 
-Clean up the current task's resources and synchronize the original local checkout. A wrap-up request authorizes the cleanup below, including switching off the finished task branch when needed. Reuse destinations and decisions already established in the conversation. A sync-only request stays limited to synchronization.
+Wrap up the current task's resources and synchronize the original local checkout. A wrap-up request authorizes the cleanup below, including switching off the finished task branch when needed. Reuse destinations and decisions already established in the conversation. A sync-only request stays limited to synchronization.
 
 Commit, push, review, PR creation, merging, and deployment require their own requests. Wrap-up does not add those operations.
 
