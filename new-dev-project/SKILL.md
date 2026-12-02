@@ -23,4 +23,4 @@ Use the choices the user has already supplied. Ask for the remaining independent
 
 For a marketing-only choice, use the marketing-only preset and run the command.
 
-Use the completed answers to provision `bunx @mrk-us/create-app` in `~/Dev`. The generator owns these stack choices. When the request also requires selecting or adding a frontend dependency outside the generator choices, invoke `choose-library` after the stack answers are complete.
+Use the completed answers to provision `bunx @mrk-us/create-app` in `~/Dev`, following the steps in `~/Dev/create-app/AGENTS.md`: it covers the preset, the provider keys to ask the user for, and running the CLI without a terminal. The generator owns these stack choices. When the request also requires selecting or adding a frontend dependency outside the generator choices, invoke `choose-library` after the stack answers are complete.
