@@ -82,18 +82,7 @@ Trace failures from their origin through callers, cleanup, retries, logging, and
 - misleading user messages, incorrect status codes, missing recovery feedback, or errors that leave the UI stuck;
 - duplicate reporting with a concrete operational consequence, or sensitive details exposed to users or logs.
 
-Apply these conventions in TypeScript files:
-
-- Throw standard **`Error`** objects (don't throw strings).
-- Handle expected failures in UI with user-friendly messaging; log only when actionable.
-
-For application logging:
-
-- `console.error`: failures that need investigation.
-- `console.warn`: recoverable/expected-but-notable issues.
-- Avoid `console.log` in committed app code.
-
-Use equivalent levels when the project has a structured logger. Before recommending a conversion to `Error`, inspect consumers that compare or serialize the thrown value. Logging hygiene alone belongs to unslop; report concrete diagnostic failures, misleading feedback, or sensitive-data exposure here.
+Logging hygiene and `Error` object conventions belong to [unslop](../unslop/SKILL.md); report concrete diagnostic failures, misleading feedback, or sensitive-data exposure here.
 
 Judge technical diagnostics separately from public messages. A generic public error can be intentional when protected diagnostics retain useful context. Preserve security-sensitive redaction, boundary translation, cleanup/finally behavior, and intentional retry policy.
 
@@ -131,6 +120,15 @@ High versus Medium discriminator: does the demonstrated result fully defeat an e
 
 ## Stage 5: Report findings and coverage
 
-List every confirmed bug once, highest severity first. Give each a stable ID, severity, file and line, trigger, expected and actual behavior, and supporting evidence. Include a brief corrective direction focused on the missing invariant where useful. Keep IDs across rechecks, note closure status for prior IDs, and identify the revision or working-tree changes covered.
+Open with one verdict sentence: Approve, Request changes, or Partial review, with counts by severity and the reviewed revision or working-tree state.
 
-List unresolved verification gaps separately without severity, naming the exact missing fact and how to check it safely. State what was reviewed, which checks ran, and any material gaps. If no bug is confirmed, say so. For a partial review, identify what remains unassessed. Return the findings directly to the requester.
+List every confirmed bug once, highest severity first, using this flat, scannable format (no horizontal dividers or full code dumps):
+
+```text
+1. CR-01, High, Closing a tab can discard typed text
+   Where: top-bar.tsx:128, files.ts:145
+   Trigger and impact: Closing while editing detaches IndexedDB before text cleanup commits, so reopening shows an empty layer.
+   Fix: Flush pending edits before detaching persistence.
+```
+
+Keep IDs across rechecks and note closure status for prior IDs. List unresolved verification gaps in a separate numbered section without severity, naming the exact missing fact and how to check it safely; omit the section when none exist. Close with one short Coverage summary stating what was reviewed, which checks ran, and any unassessed areas. If no bug is confirmed, say so. Return the findings directly to the requester.

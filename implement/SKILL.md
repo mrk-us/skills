@@ -14,19 +14,7 @@ Complete the requested code change through implementation, relevant verification
 
 For a new task without an assigned worktree, create a separate worktree and branch. Use the base the user named, or the local revision containing work this task depends on. For independent work, fetch the intended remote and resolve its default branch. For a local-only repository, use its local default branch. Verify the chosen revision before creating the worktree. Name the branch `<type>/<short-kebab-description>`, for example `feat/sidebar-preview` or `fix/invoice-total`. Choose an unused branch name and a worktree path outside the current checkout. Work from that directory and verify its branch before editing. Preserve existing changes. Reuse the existing worktree and branch when continuing the same task or when the host has already assigned them to this task.
 
-Choose the type that matches the task's main purpose. Common types are:
-
-- `fix`: bug fixes.
-- `feat`: new features or capabilities.
-- `perf`: performance improvements.
-- `refactor`: code restructuring that preserves behavior.
-- `docs`: documentation changes.
-- `test`: test additions or corrections.
-- `build`: build tooling or dependency changes.
-- `ci`: continuous integration configuration or scripts.
-- `style`: code formatting, such as whitespace or semicolons.
-- `chore`: maintenance that fits none of the more specific types.
-- `revert`: undoing an earlier change.
+Use a conventional branch type matching the main purpose: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `style`, `chore`, or `revert`. See [commit](../commit/SKILL.md) for type meanings.
 
 ## Approach
 
@@ -68,6 +56,6 @@ Run checks appropriate to the changed behavior and complete the repository's req
 
 Fix failures caused by the change and rerun affected checks. If completion is blocked by unrelated work or unavailable services, explain the blocker and what remains unverified.
 
-Before handing back work run [unslop](../unslop/SKILL.md) on your changes.
+For multi-file or substantial changes, run [unslop](../unslop/SKILL.md) before handing back.
 
 Summarize the changed behavior, checks run, and remaining gaps. When committing is part of the authorized task, follow [commit](../commit/SKILL.md). For a requested PR, follow [file-pr](../file-pr/SKILL.md). Use [wrap-up](../wrap-up/SKILL.md) for requested task cleanup or local synchronization.

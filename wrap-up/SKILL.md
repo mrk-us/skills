@@ -19,7 +19,7 @@ Update the actual local branch and checkout with a fast-forward when possible. P
 
 ## Clean up
 
-- Remove the task's clean worktrees and local branches once all their work is verified as preserved on a remote branch or included in a merged PR. Check for local files that need preserving before removing a worktree.
+- Remove the task's clean worktrees and local branches once all their work is verified as preserved on a remote branch or included in a merged PR. Check for untracked or ignored local files such as `.env.local` that need preserving, and run removal from outside the worktree directory so the current working directory does not block cleanup.
 - Delete the task's remote branch only after confirming its work was merged. Retain branches backing open PRs. For squash merges, verify the merged PR and its contents rather than relying on Git ancestry alone.
 - Preserve uncommitted work, unique local commits, shared resources, and anything still needed for requested testing or linked evidence. Retain affected resources and explain why when deletion would lose work.
 - Stop the current task's local servers unless the user asked to keep a preview running. Remove disposable task-owned temporary files.

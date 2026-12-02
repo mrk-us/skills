@@ -1,2 +1,6 @@
+interface:
+  display_name: "Commit"
+  short_description: "Group, verify, and commit local Git changes"
+  default_prompt: "Use $commit to review, group, verify, and commit the requested local changes."
 policy:
   allow_implicit_invocation: true

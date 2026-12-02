@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit local work to Git. Use whenever the user asks to commit work, including splitting changes into multiple commits.
+description: Review, stage, and commit local work to Git. Use whenever the user asks to stage or commit work, including splitting changes into multiple commits.
 ---
 
 # Commit

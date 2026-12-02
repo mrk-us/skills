@@ -19,16 +19,16 @@ Read only the branches the task reaches. When the curated references do not cove
 
 | Reference | Read when |
 | --- | --- |
-| [Marketing sites](<references/Marketing sites.md>) | Tailark or a marketing-site template |
-| [UI components & primitives](<references/UI components & primitives.md>) | Creating or changing UI components, debug panels/controls, shadcn, dialogs, menus, selects, command palettes, toasts, OTP inputs, control panels, tables, hotkeys, or Markdown |
-| [Motion, transitions, animations](<references/Motion, transitions, animations.md>) | Loading states, spinners, Motion, transitions, springs, enter or exit effects, shimmer, animated numbers or text, globes, OG images, or syntax highlighting |
-| [Sounds](references/Sounds.md) | UI audio or interaction sounds |
-| [AI & chat interfaces](<references/AI & chat interfaces.md>) | AI SDKs, chat components, questionnaires, agent interfaces, or agent harnesses |
-| [Charts](references/Charts.md) | Static, interactive, real-time, streaming, or dashboard charts |
-| [Interaction](references/Interaction.md) | Drag and drop |
-| [State & styling](<references/State & styling.md>) | CSS, Tailwind, client or server state, conditional classes, variants, themes, or dark mode |
-| [Data and performance](<references/Data and performance.md>) | Fetching or loading data, forms, throttling, debouncing, rate limiting, virtualization, long lists, or large tables |
-| [Common mismatches to catch](<references/Common mismatches to catch.md>) | Optimizing or reviewing a component, or replacing a handmade control, animation, list, class-name helper, or shared-state implementation |
+| [Marketing sites](references/marketing-sites.md) | Tailark or a marketing-site template |
+| [UI components & primitives](references/ui-components-and-primitives.md) | Creating or changing UI components, debug panels/controls, shadcn, dialogs, menus, selects, command palettes, toasts, OTP inputs, control panels, tables, hotkeys, or Markdown |
+| [Motion, transitions, animations](references/motion-transitions-animations.md) | Loading states, spinners, Motion, transitions, springs, enter or exit effects, shimmer, animated numbers or text, globes, OG images, or syntax highlighting |
+| [Sounds](references/sounds.md) | UI audio or interaction sounds |
+| [AI & chat interfaces](references/ai-and-chat-interfaces.md) | AI SDKs, chat components, questionnaires, agent interfaces, or agent harnesses |
+| [Charts](references/charts.md) | Static, interactive, real-time, streaming, or dashboard charts |
+| [Interaction](references/interaction.md) | Drag and drop |
+| [State & styling](references/state-and-styling.md) | CSS, Tailwind, client or server state, conditional classes, variants, themes, or dark mode |
+| [Data and performance](references/data-and-performance.md) | Fetching or loading data, forms, throttling, debouncing, rate limiting, virtualization, long lists, or large tables |
+| [Common mismatches to catch](references/common-mismatches-to-catch.md) | Optimizing or reviewing a component, or replacing a handmade control, animation, list, class-name helper, or shared-state implementation |
 
 ## Integrate when requested
 
