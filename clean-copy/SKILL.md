@@ -1,6 +1,6 @@
 ---
 name: clean-copy
-description: Prune redundant or distracting interface text when deciding which labels, hints, or messages to cut or tighten. Use for cutting unnecessary UI copy; use microcopy when explicitly drafting new product wording.
+description: Prune redundant or distracting interface text when writing UI copy, deciding which labels, hints, or messages to cut or tighten, or when the user says "clean copy" or "cleanup copy". Use microcopy when explicitly drafting new product wording.
 ---
 
 # Clean copy
