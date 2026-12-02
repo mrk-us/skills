@@ -36,10 +36,10 @@ Use the areas below where they apply. For a requested full audit or a material c
 
 ### Security and trust boundaries
 
-- **Authentication and direct wrapping:** verify auth checks directly wrap every protected handler, Server Action, and public RPC or procedure in the right middleware order. Edge middleware, proxy matchers, CDN rules, or WAF rules are not sufficient mitigation on their own.
+- **Authentication and entry gates:** verify every entry path enforces auth before protected work, whether via a direct wrapper on the handler, Server Action, or RPC procedure or via a proven shared gate in the right order. Edge middleware, proxy matchers, CDN rules, or WAF rules are not sufficient mitigation on their own.
 - **Authorization and subtle bypasses:** verify resource-level ownership and tenant isolation, not only login state. Check for parameter pollution, URL or double-encoding mismatches, spoofable headers such as `X-Forwarded-For`, and inverted permission checks.
 - **Injection, XSS, and redirects:** check SQL, command, template, and header injection; unsafe HTML or unescaped `JSON.stringify()` inside `<script>` or `dangerouslySetInnerHTML`; SSRF; and open or unsafe redirects.
-- **Webhooks, CSRF, sessions, and caches:** check webhook signature verification, CSRF on state-changing operations, session flags and expiration, and cache keys that mix attacker-controlled input or leak across tenants.
+- **Webhooks, CSRF, sessions, and caches:** check webhook signature verification, CSRF on state-changing operations, session fixation, flags, and expiration, and cache keys that mix attacker-controlled input or leak across tenants.
 - **Secrets and subprocess isolation:** check for hardcoded credentials, secrets leaking into client bundles or logs, credentials requested in chat or transcripts, and secrets exposed to unrelated child processes via broad environment inheritance.
 - **Abuse, crypto, and business logic:** check missing rate limits or bounds on expensive operations and paid APIs, weak cryptography or randomness, timing or error disclosure, state machine violations, and numeric overflow.
 
