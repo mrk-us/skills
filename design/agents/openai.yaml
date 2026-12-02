@@ -1,5 +1,0 @@
-interface:
-  display_name: "Design"
-  short_description: "Visual direction, palettes, typography, and craft for UI"
-policy:
-  allow_implicit_invocation: true
