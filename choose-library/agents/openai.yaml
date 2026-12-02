@@ -1,5 +1,6 @@
 interface:
   display_name: "Choose library"
   short_description: "Pick preferred libraries for web development tasks"
+  default_prompt: "Use $choose-library to apply preferred library choices for this web or app development task."
 policy:
   allow_implicit_invocation: true

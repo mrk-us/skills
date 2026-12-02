@@ -1,6 +1,6 @@
 ---
 name: file-structure
-description: Organize code in TypeScript projects by feature and actual ownership during implementation, refactoring, and requested reorganization. Use when creating, placing, moving, or extracting files and helpers. Keep single-use logic local, preserve self-contained examples, and share only for a real common responsibility or meaningful boundary.
+description: Organize TypeScript code by feature and actual ownership when creating, placing, moving, or extracting files and helpers. Keep single-use logic local, preserve self-contained examples, and share only for a real common responsibility or contract.
 ---
 
 # File structure
@@ -45,36 +45,16 @@ Use established repository names. A feature may own components, hooks, utilities
 
 ```text
 features/
-    auth/
-        components/
-            signin/
-            signup/
-            forgot-password/
-        utils/
-        hooks/
-        constants/
-        ...
-    shared/
-      providers/
-      utils/
-      components/
-      ...
-    ...
-...
+  auth/{components/, hooks/, utils/, constants/}
+  shared/{providers/, components/, utils/}
 ```
 
 **BAD**
 
 ```text
-components/
-    auth/
-      login.tsx
-      loginForm.tsx
-      signUp.tsx
-      signUpForm.tsx
+components/auth/{login.tsx, loginForm.tsx, signUp.tsx, signUpForm.tsx}
 hooks/
 constants/
-...
 ```
 
 Authentication-specific components, utilities, and hooks belong under `features/auth/`. Use `features/shared/` for code with an actual shared responsibility, while keeping domain rules with their owner. This layout is illustrative. Existing repository conventions take precedence, and each directory is created only when its contents are needed.

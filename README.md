@@ -34,6 +34,6 @@ bunx skills add https://github.com/mrk-us/skills
 | [park-that](park-that/SKILL.md) | Defer a specific line of work with a clear continuation reminder while preserving the active task. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
 | [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |
-| [unslop](unslop/SKILL.md) | Clean up comments, types, naming, error handling, and tests while preserving required behavior and public contracts. |
+| [unslop](unslop/SKILL.md) | Remove AI-generated slop from comments, UI copy, naming, types, errors, logging, and tests when explicitly invoked or called from implement. |
 | [wrap-up](wrap-up/SKILL.md) | Clean up task worktrees, branches, and local servers, and synchronize the local checkout. |
 | [write-better](write-better/SKILL.md) | Draft or revise prose in a grounded narrative nonfiction style when explicitly invoked. |

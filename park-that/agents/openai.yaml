@@ -1,0 +1,6 @@
+interface:
+  display_name: "Park that"
+  short_description: "Defer part of a task with a clear reminder"
+  default_prompt: "Use $park-that to pause the requested line of work with a clear continuation reminder while keeping the rest of the task active."
+policy:
+  allow_implicit_invocation: true

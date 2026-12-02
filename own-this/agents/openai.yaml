@@ -1,0 +1,6 @@
+interface:
+  display_name: "Own this"
+  short_description: "Coordinate delegated work and verify the combined result"
+  default_prompt: "Use $own-this to coordinate the requested deliverables, review returned work against the brief, and verify the integrated outcome."
+policy:
+  allow_implicit_invocation: true

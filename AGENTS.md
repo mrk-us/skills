@@ -4,9 +4,9 @@ Use these conventions when creating or editing skills in this repository.
 
 ## Scope and discovery
 
-Name each skill directory and its YAML `name` in lowercase kebab-case. The frontmatter `description` should state what the skill does and when it applies. Put detailed procedures in the body.
+Name each skill directory and its YAML `name` in lowercase kebab-case. Keep frontmatter `description` to one or two sentences stating the outcome, concrete trigger phrases or task types, and explicit exclusions when bordering another skill. Put detailed procedures in the body.
 
-Keep names, prompts, links, and invocation policy consistent with `agents/openai.yaml` when present. Preserve existing triggers, authorization boundaries, and behavior unless the requested change includes them. Inspect the current content and diff before revising a skill.
+Require `agents/openai.yaml` for every skill with `interface.display_name`, `interface.short_description`, `interface.default_prompt`, and `policy.allow_implicit_invocation`. Keep names, prompts, links, and invocation policy consistent with `SKILL.md`, setting `allow_implicit_invocation: false` whenever `SKILL.md` sets `disable-model-invocation: true`. Preserve existing triggers, authorization boundaries, and behavior unless the requested change includes them. Inspect the current content and diff before revising a skill.
 
 When adding, renaming, removing, or changing the purpose of a skill, update its linked description in [README.md](README.md) in the same change. Keep the skill catalog complete and alphabetical. Update the installation instructions when the repository URL or installation method changes.
 
@@ -15,13 +15,15 @@ When adding, renaming, removing, or changing the purpose of a skill, update its 
 Use this general reading order:
 
 1. Purpose and relevant context. Open with the outcome the skill delivers and the context needed to use it.
-2. Instructions grouped by the decisions involved. Keep each rule, its conditions, and its exceptions together. Use ordered steps when execution order matters.
+2. Instructions grouped by the decisions involved. Keep each rule, its conditions, and its exceptions together. Use ordered steps or numbered stages (`## Stage 1: ...`) when execution order matters.
 3. Examples beside the rules they illustrate. Use BAD/GOOD pairs where the distinction helps, or a single example or table when that is clearer.
 4. Verification and expected handoff. Explain how to assess completion and what to return, using checks proportionate to the task.
 
 Treat this as a useful order, not a fixed template. Keep content that already reads well. Omit empty sections and examples that add no guidance.
 
-Keep short, essential workflows inline. Add a reference file only when substantial detail belongs to a distinct mode or decision, and link it where the agent needs it with a clear condition for reading it. Keep each instruction in one authoritative place.
+Keep procedural skills concise, ideally under roughly 150 lines, and move large domain catalogs or distinct modes into `references/`. Name every file under `references/` in lowercase kebab-case with no spaces or symbols, and link it at the decision that requires reading it. Keep each instruction in one authoritative place: do not copy-paste shared lists such as conventional commit types or scope-pinning rules across skills; define them once and summarize or link elsewhere.
+
+Do not mandate noisy output templates with horizontal dividers, repeated bold labels, or full before/after code dumps unless a machine-readable or structured report is the explicit deliverable. Keep output guidance compatible with clean, scannable prose.
 
 ## Markdown and examples
 
@@ -50,3 +52,12 @@ For an instruction about commit verification:
 > Review the staged diff and confirm every change belongs to the requested commit.
 
 Use straight quotes. Avoid em dashes, decorative emojis, generic praise, filler, conversational history, and repeated rules. Use colons to introduce lists or examples. Include constraints and exceptions that affect the work; avoid generic checklists and speculative edge cases.
+
+## Verify before committing
+
+Before committing any new or edited skill, check that:
+
+- `SKILL.md` and `agents/openai.yaml` agree on names, descriptions, and invocation policy;
+- all relative links resolve and `references/` filenames use lowercase kebab-case;
+- there are no em dashes, smart quotes, or stray empty code fences;
+- [README.md](README.md) lists the skill in alphabetical order when added, renamed, removed, or changed in purpose.

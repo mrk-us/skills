@@ -1,6 +1,6 @@
 interface:
   display_name: "Unslop"
-  short_description: "Clean up comments, types, names, errors, and tests"
-  default_prompt: "Use $unslop to autonomously clean up comments, types, naming, error handling, and tests in the specified code while preserving required behavior and reporting every change."
+  short_description: "Remove AI slop from comments, UI copy, names, types, errors, and tests"
+  default_prompt: "Use $unslop to remove AI-generated slop from comments, UI copy, naming, types, user-facing errors, logging, and tests while preserving required behavior."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false
