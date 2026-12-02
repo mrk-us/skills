@@ -16,7 +16,7 @@ Read repository instructions and the latest accepted requirements. Verify the ch
 - **Last X commits:** verify a positive X and sufficient history; review `git diff HEAD~X HEAD`. X counts first-parent commits. Compare against the empty tree when the selection includes the root commit.
 - **Thread:** use messages, accepted decisions, tool history, and current files to identify attributable work across turns and repositories, including committed and uncommitted changes.
 
-Exclude unrelated work and, in PR or commit mode, uncommitted changes unless requested. For a combined cleanup and review, include the cleanup produced for the selected target and identify the resulting working tree as part of the reviewed snapshot. Ask only when missing context prevents establishing scope. State remaining gaps; stop if there is no code or change to review.
+Exclude unrelated work and, in PR or commit mode, uncommitted changes unless requested. Ask only when missing context prevents establishing scope. State remaining gaps; stop if there is no code or change to review.
 
 For a follow-up round or recheck, pin both the original base and the repair delta since the last reviewed revision. Keep prior finding IDs and honor supplied dispositions for declined or out-of-scope items unless new concrete evidence refutes them.
 

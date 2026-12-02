@@ -1,26 +1,22 @@
 ---
 name: unslop
-description: Clean up code slop in comments, types, naming, error handling, and tests when explicitly invoked or called from implement or code-review. Preserve required behavior and public contracts; use code-review for bug assessment.
+description: Remove AI-generated slop from comments, UI copy, naming, types, user-facing errors, logging, and tests when explicitly invoked or called from implement. Preserve required behavior and public contracts.
 disable-model-invocation: true
 ---
 
 # Unslop
 
-Apply concrete non-bug improvements toward the simplest clear implementation that meets the requirements. Prefer removing unnecessary work and indirection while preserving intent, readability, and needed safeguards. Adequate code needs no cleanup.
+Polish AI-generated code toward the simplest clear implementation that meets the requirements. Remove unnecessary indirection, chatter, and noise while preserving intent, behavior, and public contracts. Adequate code needs no cleanup.
 
-A cleanup request authorizes corrections within the selected scope. Honor read-only or proposal-only restrictions. Classify issues by their consequences, not just their category. Flag suspected bugs for [code-review](../code-review/SKILL.md) without silently fixing them. A swallowed error that causes false success is a bug; removing a redundant catch-and-rethrow is cleanup.
+A cleanup request authorizes behavior-preserving edits within the selected scope. Honor read-only or proposal-only restrictions. Do not silently change application logic if you notice a real bug; leave the logic intact and note the suspected bug briefly in the handoff.
 
-For a combined cleanup and review request, complete cleanup first, then run [code-review](../code-review/SKILL.md) on the resulting code and report cleanup and confirmed bugs in separate sections.
+## Establish scope
 
-## Establish scope and impact
+Clean up only the requested files, current PR diff, or attributable thread changes. Preserve unrelated work and exclude unrelated uncommitted changes from PR or commit cleanup. Inspect relevant callers, consumers, and tests before renaming or changing types, and keep public names and serialized contracts intact. Use [blast-radius](../blast-radius/SKILL.md) if a cleanup could affect callers beyond the edited files.
 
-Follow the scope-pinning rules in [code-review](../code-review/SKILL.md) for named files, PRs, commit ranges, or attributable thread work. Preserve unrelated work and exclude unrelated uncommitted changes from PR or commit cleanup. Apply edits to the selected snapshot; use an isolated checkout if it differs from the active checkout. Stop if there is no code to clean up.
+## Remove slop
 
-Enumerate scoped files and inspect relevant callers, consumers, tests, and configuration before editing. Distinguish code inspected for impact from code eligible for cleanup. Preserve public names, serialized fields, behavior, and contracts; update dependent references only as required for the scoped cleanup. Use [blast-radius](../blast-radius/SKILL.md) when cleanup could affect callers or contracts beyond the edited files.
-
-## Apply cleanup
-
-Assess Comments, Types, Naming, Errors, and Tests in that order within the requested scope.
+Assess Comments, UI copy, Naming, Types, Errors and logging, and Tests in that order within scope.
 
 ### Comments
 
@@ -40,21 +36,25 @@ Remove or rewrite comments that reference the prompt or coding conversation ("as
 // Stripe may deliver the same event more than once; processing must remain idempotent.
 ```
 
+### UI copy
+
+For new or edited interface text in scope, apply [clean-copy](../clean-copy/SKILL.md) to prune redundant hints, unnecessary labels, defensive fixed-bug captions, and filler messages.
+
+### Naming
+
+Replace generic generated names (`data`, `item`, `result`, `handler`, `manager`, `processor`, `helper`, `utils`, `shape`, `config`) and step-encoding names when surrounding code clearly establishes a domain term. Tighten verbose chat-like prose in docstrings and copy.
+
 ### Types
 
 Remove chained assertions, `as unknown as T` or `as any as T` laundering, unnecessary annotations that discard inference, known values widened to `any`/`unknown`/`object`/broad `Record` and re-narrowed later, ad-hoc shape checks spread through business logic, and aliases that hide broad types.
 
 Prefer inference, `as const`, `satisfies`, named domain types, and parsing untrusted data once at the I/O boundary. Keep legitimate boundary `unknown` types, narrowing, and type guards when their guarantees hold.
 
-### Naming
-
-Replace generic generated names (`data`, `item`, `result`, `handler`, `manager`, `processor`, `helper`, `utils`, `shape`, `config`) and step-encoding names when surrounding code clearly establishes a domain term. Tighten chat-like prose in error messages, docstrings, or UI copy.
-
 ### Errors and logging
 
-Remove redundant `try` blocks, catch-and-rethrow without added context, defensive branches without evidence, and duplicate log-and-rethrow patterns. Flag swallowed errors, false fallbacks, or lost causes that hide real failures as suspected bugs.
+Make user-facing errors clear, literal, and actionable. Remove redundant `try` blocks, catch-and-rethrow without added context, defensive branches without evidence, and duplicate log-and-rethrow patterns.
 
-Apply these TypeScript conventions (inspect consumers that compare or serialize thrown values before changing them):
+Apply these TypeScript conventions after checking consumers that compare or serialize thrown values:
 
 - Throw standard `Error` objects rather than strings.
 - Handle expected UI failures with user-friendly messaging; log only when actionable.
@@ -79,4 +79,4 @@ Open with one summary line: `Assessed N files, applied M cleanups, checks passed
    Removed temporary label objects created only to feed a second map.
 ```
 
-List any suspected bugs in a separate numbered section for review, omitting it when none exist. Close with one short Checks line noting what ran and any unverified behavior.
+Close with one short Checks line noting what ran and any unverified behavior, plus any suspected bugs noticed in passing without altering them.
