@@ -53,6 +53,15 @@ Ask of every change:
 - Do comments explain useful reasons or constraints, with redundant narration and references to the coding conversation removed?
 - Do files and helpers have clear owners and locations, with extraction justified by a present responsibility or useful boundary?
 
+Check these common failure modes where they apply:
+
+- **Lifecycle and cleanup:** if the change adds or modifies timers, listeners, persistence, subprocesses, or async work, establish the right order for invalidation, flush, and detach, and handle partial initialization safely.
+- **Reference parity:** when adapting supplied code or a design reference, preserve layout, styling, and interactive behavior except for requested changes, restrict variant edits to the named variant or state, and verify exact parity when requested.
+- **Single source of truth and sibling paths:** check whether another window, entry point, resume flow, or helper touches the same state, and keep ownership and error handling consistent.
+- **Boundaries and release contracts:** check empty inputs and collections, pre-sort query limits, legacy persisted data, mixed-version rollout overlap, env precedence, and packaged files or versions when shipping a CLI or library.
+- **Error preservation and secret scoping:** keep underlying error causes intact instead of collapsing them into a misleading state, and pass credentials only to the exact subprocess that needs them.
+- **Repair discipline:** when fixing a review finding, fix the root invariant and its sibling cases rather than only the cited example, and exercise the new error or cleanup path introduced by the fix.
+
 ## Verification and completion
 
 Run checks appropriate to the changed behavior and complete the repository's required checks. Once they pass, repeat or broaden verification only when new changes, failures, or unresolved concerns justify it.
