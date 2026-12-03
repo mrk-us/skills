@@ -30,6 +30,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [laws-of-ux](laws-of-ux/SKILL.md) | Apply behavioral psychology and Laws of UX to interface design, user flows, implementation, and reviews. |
 | [microcopy](microcopy/SKILL.md) | Explicitly invoke to write or revise interface wording. |
 | [new-dev-project](new-dev-project/SKILL.md) | Scaffold new apps and marketing sites in `~/Dev` with `bunx @mrk-us/create-app` and guide stack choices. |
+| [orchestrate-thread](orchestrate-thread/SKILL.md) | Keep a user thread available for questions while a background orchestrator assigns work, verifies results, and reports back. |
 | [own-this](own-this/SKILL.md) | Coordinate delegated deliverables, give feedback against the brief, and verify the integrated result. |
 | [park-that](park-that/SKILL.md) | Defer a specific line of work with a clear continuation reminder while preserving the active task. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
