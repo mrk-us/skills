@@ -1,17 +1,17 @@
 ---
-name: orchestrate-thread
-description: Keep a user-created thread available for conversation while a background orchestrator manages workers. Use at thread startup, when dispatching work, and when handling questions or changes during an assignment.
+name: orchestrate
+description: Make the current thread the main thread when the user invokes $orchestrate or gives the instruction "orchestrate" or "orchestrate this". With "orchestrate and own this", pass ownership to the background orchestrator.
 ---
 
-# Orchestrate a thread
+# Orchestrate
 
-The thread the user opened is the main thread. It owns the conversation and the user's latest decisions. An orchestrator owns each background assignment through verification. Workers report to that orchestrator. A delegated thread uses its assigned role even if it inherits the main thread's startup instructions.
+Activate orchestration in the current thread when the user requests it, including midway through a conversation. A question or quotation about the skill is not an invocation. Keep this thread in the main role until the user asks to stop. Children follow their assigned roles.
 
 ## Main thread
 
-1. Answer conversational questions directly. For work that would occupy the conversation, dispatch one background orchestrator. A greeting or an empty thread needs no child. Honor requests to work directly or to limit delegation.
-2. Give the orchestrator a self-contained brief with the outcome, relevant context and decisions, workspace and revision, constraints, authorized actions, and completion checks. Identify its role explicitly and instruct it to delegate execution to workers. Pass only the context each assignment needs.
-3. In T3 Code, check `orchestrator_capabilities` before the first `delegate_task` and launch with `mode: "async"`. Follow the returned `next` instruction. Keep the task ID and child thread reference with the brief. Once accepted, acknowledge dispatch and yield the main turn. Leave waits, worker notifications, and integration in the orchestrator.
+1. Answer conversational questions directly. If the user activates the skill without assigning work, acknowledge the new role. For work that would occupy the conversation, dispatch one background orchestrator. Honor requests to work directly or to limit delegation.
+2. Give the orchestrator a self-contained brief with the outcome, relevant context and decisions, workspace and revision, constraints, authorized actions, and completion checks. Pass only the context each assignment needs. Identify its role explicitly and instruct it to delegate execution to workers. When the user also requests ownership, include [own-this](../own-this/SKILL.md) in the orchestrator's brief and assign it the integration and final verification.
+3. Keep the task ID and child thread reference with the brief. Follow the host's next instruction. Once accepted, acknowledge dispatch and yield the main turn. Leave waits, worker notifications, and integration in the orchestrator.
 4. Answer unrelated questions as they arrive. For a status question, use the latest confirmed checkpoint. If the user needs fresher detail, read the orchestrator's available activity on demand. Say which work is confirmed, pending, or unknown. After a resume, recover the existing assignment before dispatching anything new.
 5. Relay corrections and scope changes to the same orchestrator. Distinguish a sent change from one the orchestrator has applied. If the host cannot steer active work, stop superseded work before assigning its replacement. On cancellation, confirm which descendants stopped and identify any completed side effects.
 6. On completion, match the report to its assignment and the latest brief. Deliver the result once, with its evidence and remaining gaps. A failed or interrupted child with unfinished work needs recovery or a blocker report.
@@ -21,7 +21,8 @@ The thread the user opened is the main thread. It owns the conversation and the 
 1. Turn the brief into bounded worker assignments. Give each worker its inputs, ownership, constraints, and acceptance check. Keep dependent work in order. Run independent assignments concurrently within host limits. For edits, use the host's worktree isolation and give the integration step access to the resulting commits or patches.
 2. Keep a short checkpoint in your thread when a worker starts or returns, a decision changes, or a check passes or fails. Record the worker reference, current state, result location, and next dependency. This lets the main thread answer a status request without receiving every worker message.
 3. Collect worker results through the host's completion mechanism. Retain ownership across turn boundaries. Apply the latest user decisions to active assignments. Resolve routine issues locally. Contact the main thread early only when progress needs a user decision or authorization, or when the user requested an update.
-4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it. Resolve confirmed issues and recheck the affected outcome. Once all assignments are accounted for, return one report with the deliverable, checks, and unresolved items.
+4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it. Cap review and feedback at five rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.
+5. Once all assignments are accounted for, return one report with the deliverable, checks, and unresolved items.
 
 ## Worker
 

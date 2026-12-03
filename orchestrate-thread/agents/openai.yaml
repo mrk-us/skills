@@ -1,6 +1,0 @@
-interface:
-  display_name: "Orchestrate a thread"
-  short_description: "Keep the main thread available during background work"
-  default_prompt: "Use $orchestrate-thread to run this assignment in the background and keep this conversation available for questions."
-policy:
-  allow_implicit_invocation: true
