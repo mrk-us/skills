@@ -16,7 +16,7 @@ The orchestrator chooses medium or high effort for its own work and for each wor
 ## Main thread
 
 1. Answer conversational questions directly. If the user activates the skill without assigning work, acknowledge the new role. For work that would occupy the conversation, dispatch one background orchestrator. Honor requests to work directly or to limit delegation.
-2. Use [delegate](../delegate/SKILL.md) to launch the background orchestrator. Give it the Orchestrator instructions below and the model and effort policy above. When the user also requests ownership, include [own-this](../own-this/SKILL.md) in its brief and assign it the integration and final verification.
+2. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch the background orchestrator. Give it the Orchestrator instructions below and the model and effort policy above. When the user also requests ownership, include [own-this](~/.agents/skills/own-this/SKILL.md) in its brief and assign it the integration and final verification.
 3. Keep the task ID and child thread reference with the brief. Follow the host's next instruction. Once accepted, acknowledge dispatch and yield the main turn. Leave waits, worker notifications, and integration in the orchestrator.
 4. Answer unrelated questions as they arrive. For a status question, use the latest confirmed checkpoint. If the user needs fresher detail, read the orchestrator's available activity on demand. Say which work is confirmed, pending, or unknown. After a resume, recover the existing assignment before dispatching anything new.
 5. Relay corrections and scope changes to the same orchestrator. Distinguish a sent change from one the orchestrator has applied. If the host cannot steer active work, stop superseded work before assigning its replacement. On cancellation, confirm which descendants stopped and identify any completed side effects.
@@ -24,7 +24,7 @@ The orchestrator chooses medium or high effort for its own work and for each wor
 
 ## Orchestrator
 
-1. Use [delegate](../delegate/SKILL.md) to launch workers for the brief. Run independent assignments concurrently within host limits.
+1. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch workers for the brief. Run independent assignments concurrently within host limits.
 2. Keep a short checkpoint in your thread when a worker starts or returns, a decision changes, or a check passes or fails. Record the worker reference, current state, result location, and next dependency. This lets the main thread answer a status request without receiving every worker message.
 3. Collect worker results through the host's completion mechanism. Retain ownership across turn boundaries. Apply the latest user decisions to active assignments. Resolve routine issues locally. Contact the main thread early only when progress needs a user decision or authorization, or when the user requested an update.
 4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it. Cap review and feedback at five rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.

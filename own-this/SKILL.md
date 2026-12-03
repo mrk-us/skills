@@ -5,10 +5,10 @@ description: Use when the user says "Own this.", asks to drive work end to end, 
 
 # Own this
 
-If invoked alongside [orchestrate](../orchestrate/SKILL.md), pass this skill and the full brief to the background orchestrator. If an orchestrator already owns the assignment, update its brief.
+If invoked alongside [orchestrate](~/.agents/skills/orchestrate/SKILL.md), pass this skill and the full brief to the background orchestrator. If an orchestrator already owns the assignment, update its brief.
 
 1. Treat the whole preceding brief and later user decisions as the assignment. Identify its deliverables, constraints, approval boundaries, and what the user must be able to do when the work is ready.
-2. Use [delegate](../delegate/SKILL.md) to launch workers for independent deliverables. Pass through the user's worker settings and any model or effort policy from the orchestrator's brief. As the assignment owner, keep tightly coupled work together and resolve tradeoffs across assignments.
+2. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch workers for independent deliverables. Pass through the user's worker settings and any model or effort policy from the orchestrator's brief. As the assignment owner, keep tightly coupled work together and resolve tradeoffs across assignments.
 3. Monitor the assignments through completion notifications. Work on remaining dependencies or integration while agents run. Intervene when a blocker, new decision, or conflicting change affects an assignment.
 4. Compare returned work with the brief. Give the assignee concrete feedback: the unmet criterion, what you observed, and the result needed. Verify the correction in the combined deliverable. Use up to five feedback rounds across the assignment, starting with the first assessment of returned work. Stop early once the criteria pass.
 5. Personally exercise the user's entry point through the requested outcome, including sign-in when relevant. For timing or responsiveness, capture an interaction or measure the delay. Report the evidence, where user-only access limited the check, and any unresolved criteria at the round limit. A formal code review or bug-fix loop is a separate task when requested.
