@@ -1,11 +1,11 @@
 ---
 name: code-review
-description: Review code or a PR and list all substantiated bugs in scope, with severity, evidence, and coverage. Read-only.
+description: Review code, a PR, or a whole repository and list all substantiated bugs in scope, with severity, evidence, and coverage. Includes a multi-pass deep audit mode for large sweeps. Read-only.
 ---
 
 # Code review
 
-Use this skill for a requested correctness review. Work through the stages below in order, inspect the selected snapshot, and report every substantiated in-scope bug. Keep the reviewed files unchanged. When called from a repair workflow, return findings to the owner for disposition. A cleanup or change summary is a separate deliverable.
+Use this skill for a requested correctness review. For whole-repository audits, large subsystem sweeps (roughly 20 or more files), or explicit deep-audit requests, follow [deep-audit.md](references/deep-audit.md) using the defect categories, severity rubric, and output format below. Otherwise, work through the stages below in order, inspect the selected snapshot, and report every substantiated in-scope bug. Keep the reviewed files unchanged. When called from a repair workflow, return findings to the owner for disposition. A cleanup or change summary is a separate deliverable.
 
 ## Stage 1: Establish scope and snapshot
 
