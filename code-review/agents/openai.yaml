@@ -1,6 +1,6 @@
 interface:
   display_name: "Code review"
-  short_description: "Report confirmed bugs and review coverage"
-  default_prompt: "Use $code-review to find substantiated bugs, type-safety defects, and error-handling failures in the specified code, recommend fixes, and report findings by severity without editing."
+  short_description: "Report confirmed bugs, deep audits, and coverage"
+  default_prompt: "Use $code-review to find substantiated bugs, security issues, type-safety defects, and error-handling failures in the specified code or repository, using deep audit mode for large sweeps, and report findings by severity without editing."
 policy:
   allow_implicit_invocation: true
