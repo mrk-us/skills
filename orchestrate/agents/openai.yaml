@@ -1,6 +1,6 @@
 interface:
   display_name: "Orchestrate"
-  short_description: "Keep the main thread available during background work"
-  default_prompt: "Use $orchestrate to run this assignment in the background and keep this conversation available for questions."
+  short_description: "Route tasks throughout this thread to background orchestrators"
+  default_prompt: "Use $orchestrate for this thread. Keep related work with its orchestrator and start a new one for independent tasks."
 policy:
   allow_implicit_invocation: true

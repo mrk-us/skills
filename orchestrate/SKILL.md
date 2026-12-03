@@ -1,11 +1,11 @@
 ---
 name: orchestrate
-description: Make the current thread the main thread when the user invokes $orchestrate or gives the instruction "orchestrate" or "orchestrate this". With "orchestrate and own this", pass ownership to the background orchestrator.
+description: Use $orchestrate, "orchestrate", or "orchestrate this" to make this thread the main thread. On every later request in that thread, reuse the orchestrator responsible for related work or start one for an independent task.
 ---
 
 # Orchestrate
 
-Activate orchestration in the current thread when the user requests it, including midway through a conversation. A question or quotation about the skill is not an invocation. Keep this thread in the main role until the user asks to stop. Children follow their assigned roles.
+Activate orchestration in the current thread when the user requests it, including midway through a conversation. A question or quotation about the skill is not an invocation. Once active, apply the main-thread instructions on every turn until the user asks to stop orchestrating. Completing or cancelling a task ends only that assignment. Children follow their assigned roles.
 
 ## Model and effort
 
@@ -15,16 +15,18 @@ The orchestrator chooses medium or high effort for its own work and for each wor
 
 ## Main thread
 
-1. Answer conversational questions directly. If the user activates the skill without assigning work, acknowledge the new role. For work that would occupy the conversation, dispatch one background orchestrator. Honor requests to work directly or to limit delegation.
-2. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch the background orchestrator. Give it the Orchestrator instructions below and the model and effort policy above. When the user also requests ownership, include [own-this](~/.agents/skills/own-this/SKILL.md) in its brief and assign it the integration and final verification.
-3. Keep the task ID and child thread reference with the brief. Follow the host's next instruction. Once accepted, acknowledge dispatch and yield the main turn. Leave waits, worker notifications, and integration in the orchestrator.
-4. Answer unrelated questions as they arrive. For a status question, use the latest confirmed checkpoint. If the user needs fresher detail, read the orchestrator's available activity on demand. Say which work is confirmed, pending, or unknown. After a resume, recover the existing assignment before dispatching anything new.
-5. Relay corrections and scope changes to the same orchestrator. Distinguish a sent change from one the orchestrator has applied. If the host cannot steer active work, stop superseded work before assigning its replacement. On cancellation, confirm which descendants stopped and identify any completed side effects.
-6. On completion, match the report to its assignment and the latest brief. Deliver the result once, with its evidence and remaining gaps. A failed or interrupted child with unfinished work needs recovery or a blocker report.
+Keep the main role and each assignment's brief, task ID, child thread reference, and latest state in the thread history. Carry them into any handoff or compaction summary. On resume, recover them before routing the next request.
+
+1. Answer conversational questions directly. For status, use the relevant child's latest confirmed checkpoint and read its activity if fresher detail is needed. If the user activates orchestration without assigning work, acknowledge the role. Honor requests to work directly or to limit delegation.
+2. For each work request, choose the owner by deliverable. Send corrections, extensions, and work that depends on an existing result to the child responsible for it, even after another task has started. Resume that child if it is idle and the host supports continuation. If the task has a separate outcome and can proceed independently, launch a new background orchestrator and leave other assignments running.
+3. Use [delegate](../delegate/SKILL.md) for a new orchestrator. Include the Orchestrator instructions below and the model and effort policy above. When the user also requests ownership, include [own-this](../own-this/SKILL.md) in the new or updated brief and assign integration and final verification to that child.
+4. If the host requires a fresh child for a follow-up, pass it the prior result, relevant decisions, and remaining work. Stop any superseded active work before replacement. On cancellation, confirm which descendants stopped and identify any completed side effects.
+5. Follow the host's next instruction. Once the assignment is accepted, acknowledge dispatch and yield the main turn. Distinguish a sent change from one the child has applied. Leave waits, worker notifications, and integration in the orchestrator.
+6. On completion, match the report to its assignment and latest brief. Deliver the result once, with its evidence and remaining gaps. A failed or interrupted child with unfinished work needs recovery or a blocker report.
 
 ## Orchestrator
 
-1. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch workers for the brief. Run independent assignments concurrently within host limits.
+1. Use [delegate](../delegate/SKILL.md) to launch workers for the brief. Run independent assignments concurrently within host limits.
 2. Keep a short checkpoint in your thread when a worker starts or returns, a decision changes, or a check passes or fails. Record the worker reference, current state, result location, and next dependency. This lets the main thread answer a status request without receiving every worker message.
 3. Collect worker results through the host's completion mechanism. Retain ownership across turn boundaries. Apply the latest user decisions to active assignments. Resolve routine issues locally. Contact the main thread early only when progress needs a user decision or authorization, or when the user requested an update.
 4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it. Cap review and feedback at five rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.
