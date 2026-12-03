@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Start a worker or subagent for a bounded assignment when the user says "delegate", "delegate this", or invokes $delegate. Orchestrate and own-this also use this skill to dispatch children.
+description: Start a worker or subagent for a bounded assignment when the user says "delegate", "delegate this", or invokes $delegate.
 ---
 
 # Delegate
