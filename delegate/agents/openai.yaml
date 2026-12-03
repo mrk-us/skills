@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delegate"
+  short_description: "Assign a task to a worker and return its result"
+  default_prompt: "Use $delegate to hand this task to a worker and report the result."
+policy:
+  allow_implicit_invocation: true
