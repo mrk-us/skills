@@ -10,5 +10,15 @@ When invoked directly, hand the named task to a worker and return its result in 
 1. Use one worker for one deliverable. Split independent deliverables when parallel work helps and the request permits it. Keep dependent work in order and respect the user's limit on workers.
 2. Give each child a self-contained brief with its role, expected result, necessary context, authorized actions, and acceptance check. Ask the worker to run the check and return its result, evidence, and blockers to the parent. Only a child explicitly assigned to coordinate others may delegate further.
 3. For repository work, identify the checkout and revision. Include [implement](../implement/SKILL.md) for changes to code, tests, dependencies, or configuration, [commit](../commit/SKILL.md) for an assigned commit, and [file-pr](../file-pr/SKILL.md) for an assigned PR. Launch editing workers in isolated worktrees and have them return a commit or patch.
-4. Use the host's delegation tool. Apply the user's provider, model, and effort choices to the roles they name, then any defaults supplied by the calling skill. Otherwise inherit the host defaults. If a requested setting is unavailable, let the user choose an alternative.
+4. Use the host's delegation tool to launch each child with the settings selected under [Model and effort](#model-and-effort).
 5. Keep the child reference and follow the host's completion mechanism. When a skill calls delegate, return the reference at dispatch so the caller can follow its own handoff and integration steps. For a direct request, collect the result, check it against the brief, and report the outcome and any gaps.
+
+## Model and effort
+
+Choose the model and effort independently for each child, in this order.
+
+1. Apply each setting the user specified for that role in the original prompt or a later correction. Honor an explicit provider choice as well.
+2. For each setting still open, apply the calling skill's policy for that role. Carry that policy and the user's overrides in the brief when a child will launch its own workers.
+3. If the model is still open, use the same model as the agent launching the child. If effort is still open, choose a supported level based on the work. Use lower effort for routine, well-defined tasks and higher effort for complex decisions or difficult verification.
+
+If the host cannot provide the selected settings, identify the unavailable setting and let the user choose an alternative.
