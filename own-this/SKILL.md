@@ -5,7 +5,7 @@ description: Use when the user says "Own this.", asks to drive work end to end, 
 
 # Own this
 
-In an ordinary thread, "own this" assigns the steps below to the current agent. In a main thread running Orchestrate, including when the user says "orchestrate and own this", pass this skill and the full brief to the background orchestrator. If an orchestrator already owns the assignment, update its brief. The orchestrator performs the steps below and the main thread stays available for questions and decisions.
+If invoked alongside '[orchestrate](~/.agents/orchestrate)', pass this skill and the full brief to the background orchestrator. If an orchestrator already owns the assignment, update its brief.
 
 1. Treat the whole preceding brief and later user decisions as the assignment. Identify its deliverables, constraints, approval boundaries, and what the user must be able to do when the work is ready.
 2. Delegate independent deliverables with a clear scope and completion check. Give each assignee the relevant decisions, dependencies, and evidence needed for their part, plus [implement](../implement/SKILL.md) for code changes, [commit](../commit/SKILL.md) if they will commit, and [file-pr](../file-pr/SKILL.md) if they will open a PR. As the assignment owner, keep tightly coupled work together and resolve tradeoffs across assignments.
