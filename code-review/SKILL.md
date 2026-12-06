@@ -18,7 +18,7 @@ Read repository instructions and the latest accepted requirements. Verify the ch
 
 Exclude unrelated work and, in PR or commit mode, uncommitted changes unless requested. Ask only when missing context prevents establishing scope. State remaining gaps; stop if there is no code or change to review.
 
-For a follow-up round or recheck, pin both the original base and the repair delta since the last reviewed revision. Keep prior finding IDs and honor supplied dispositions for declined or out-of-scope items unless new concrete evidence refutes them.
+For a follow-up round or recheck, pin both the original base and the repair delta since the last reviewed revision. Keep prior finding IDs and honor supplied dispositions for declined or out-of-scope items unless new concrete evidence refutes them. Scope the recheck to closure of prior IDs and to the repair delta with the code it affects. Code that an earlier round already reviewed and the delta leaves untouched stays settled: report a newly noticed bug there only when it is High or Critical, and label it a late finding.
 
 ## Stage 2: Map files and blast radius
 
@@ -101,7 +101,8 @@ For each candidate finding:
 3. Inspect existing tests and run a focused reproduction or check when it materially improves confidence. Use the actual pinned dependency or its source when the claim depends on library behavior.
 4. Respect source visibility: when a decisive control lives outside the repository, such as deployment config, proxy policy, provider settings, or production data counts, do not assume it is present or absent. Record the exact missing fact and a safe owner check as a verification gap.
 5. Check affected consumers before suggesting the smallest source change that enforces the missing invariant at the last trusted decision point.
-6. Discard disproven, unsupported, duplicate, and unrelated findings. Keep unresolved material concerns as verification gaps rather than counting them as confirmed bugs, and never assign severity to a verification gap.
+6. Search the scope for other instances of the same mistake, such as the same missing check or misuse of one API in sibling handlers. Group every instance under one finding ID, even when each needs its own edit, so one repair round can close the whole class.
+7. Discard disproven, unsupported, duplicate, and unrelated findings. Keep unresolved material concerns as verification gaps rather than counting them as confirmed bugs, and never assign severity to a verification gap.
 
 For change reviews, distinguish defects introduced or exposed by the changes from unrelated pre-existing issues. For named-file reviews, assess the requested code even when it has no recent diff. Report each root cause once, listing its affected locations.
 
