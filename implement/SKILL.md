@@ -20,6 +20,8 @@ Use a conventional branch type matching the main purpose: `feat`, `fix`, `refact
 
 Use [file-structure](../file-structure/SKILL.md) only when working in a TypeScript project and the change requires deciding where a file or helper belongs, including when creating, moving, or extracting one. Apply its ownership guidance within the requested scope and existing repository conventions.
 
+In web or app projects, use [choose-library](../choose-library/SKILL.md) before adding packages or building handmade UI or frontend utilities that a preferred library already covers.
+
 Apply the distinctions relevant to the change; a task can span several kinds of work.
 
 - **Features**: deliver the requested behavior across the affected flow, including relevant failure states.
