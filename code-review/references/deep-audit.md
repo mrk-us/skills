@@ -1,6 +1,8 @@
 # Deep audit mode
 
-Use this mode for whole-repository audits, large subsystem sweeps (roughly 20 or more files), or explicit requests for a high-recall security and correctness sweep. Use the standard single-pass workflow in [SKILL.md](../SKILL.md) for ordinary PRs, small commit ranges, and targeted file reviews.
+Use this mode for whole-repository audits or explicit requests for a deep audit or a high-recall security and correctness sweep. Use the standard single-pass workflow in [SKILL.md](../SKILL.md) for PRs of any size, commit ranges, and targeted file reviews.
+
+Use at most four workers for the whole audit: up to three for discovery and one for revalidation. A longer run is the expected cost.
 
 Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs. Keep all reviewed files unchanged.
 
@@ -18,14 +20,14 @@ Do not begin discovery until the manifest and threat brief are complete.
 
 Do not ask one agent to skim the entire manifest in a single context window.
 
-1. **Partition into small batches.** Group the manifest by subsystem into batches of roughly 5 to 8 related files so each worker can inspect every line and nearby caller carefully.
-2. **Fan out parallel read-only workers.** Give every worker the shared threat brief, its assigned file batch, and the defect categories from [SKILL.md](../SKILL.md).
-3. **Optimize discovery for recall with evidence.** Require each candidate finding to include the exact `file:line` range, trigger, affected execution path, and concrete impact. Require each worker to return a coverage row for every file in its batch (`issue found`, `checked`, `not applicable`, or `unverified`).
-4. **Run optional second-lens or second-model passes.** For high-stakes audits, run an additional pass with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. Merge candidates additively without discarding earlier passes.
+1. **Partition into small batches.** Group the manifest by subsystem into batches of roughly 5 to 8 related files so every line and nearby caller gets careful inspection.
+2. **Assign batches to at most three read-only workers.** Split the batches across the workers by subsystem. Give every worker the shared threat brief, its batches, and the defect categories from [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
+3. **Optimize discovery for recall with evidence.** Require each candidate finding to include the exact `file:line` range, trigger, affected execution path, and concrete impact. Require each worker to return a coverage row for every file in its batches (`issue found`, `checked`, `not applicable`, or `unverified`).
+4. **Run a second-lens or second-model pass only on request.** When the user asks for one, reuse the same workers with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. Merge candidates additively without discarding earlier passes.
 
 ## Phase 3: Adversarial revalidation
 
-Never rely on the discovery pass alone. Run a fresh read-only revalidation pass over all candidate findings (sharded if the candidate count is large) to eliminate false positives and overstated severities:
+Never rely on the discovery pass alone. Run a fresh read-only revalidation pass over all candidate findings in one worker, working through them by subsystem, to eliminate false positives and overstated severities:
 
 1. **Re-read the source and callers.** Verify the candidate against the actual files on disk, including unchanged middleware, wrappers, boundary validators, database constraints, and recent git history.
 2. **Apply the threat-model gate.** Discard or downgrade theoretical edge cases (such as polynomial ReDoS on tiny local inputs) and issues already accepted by the project's threat brief.

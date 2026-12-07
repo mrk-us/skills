@@ -9,7 +9,7 @@ Activate orchestration in the current thread when the user requests it, includin
 
 ## Model and effort
 
-Use Fable 5.2 for the background orchestrator and Opus 5.5 for its workers and subagents. An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
+Use Fable 5.2 for the background orchestrator and Opus 5.5 for implementation and review workers. Choose other workers' models by role as described in [delegate](~/.agents/skills/delegate/SKILL.md). An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
 
 The orchestrator chooses medium or high effort for its own work and for each worker. Use medium for well-defined tasks and high for complex dependencies or difficult verification. If the host fixes effort at launch, the main thread applies this rule to the orchestrator's initial effort. Set the model and effort on each launch. If the host cannot provide the selected settings, report which setting is unavailable and let the user choose an alternative.
 
@@ -29,7 +29,7 @@ Keep the main role and each assignment's brief, task ID, child thread reference,
 1. Use [delegate](~/.agents/skills/delegate/SKILL.md) to launch workers for the brief. In every implementation worker's brief, require invoking [implement](~/.agents/skills/implement/SKILL.md) and, for web or app work, [choose-library](~/.agents/skills/choose-library/SKILL.md). Run independent assignments concurrently within host limits.
 2. Keep a short checkpoint in your thread when a worker starts or returns, a decision changes, or a check passes or fails. Record the worker reference, current state, result location, and next dependency. This lets the main thread answer a status request without receiving every worker message.
 3. Collect worker results through the host's completion mechanism. Retain ownership across turn boundaries. Apply the latest user decisions to active assignments. Resolve routine issues locally. Contact the main thread early only when progress needs a user decision or authorization, or when the user requested an update.
-4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it. Cap review and feedback at five rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.
+4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it, using one reviewer per round as in [debug-loop](~/.agents/skills/debug-loop/SKILL.md). Cap review and feedback at three rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.
 5. Once all assignments are accounted for, return one report with the deliverable, checks, and unresolved items.
 
 ## Host limits

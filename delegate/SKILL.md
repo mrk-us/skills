@@ -19,6 +19,11 @@ Choose the model and effort independently for each child, in this order.
 
 1. Apply each setting the user specified for that role in the original prompt or a later correction. Honor an explicit provider choice as well.
 2. For each setting still open, apply the calling skill's policy for that role. Carry that policy and the user's overrides in the brief when a child will launch its own workers.
-3. If the model is still open, use the same model as the agent launching the child. If effort is still open, choose a supported level based on the work. Use lower effort for routine, well-defined tasks and higher effort for complex decisions or difficult verification.
+3. If the model is still open, choose it by role from the models the host offers:
+   - Smallest capable model, such as Haiku 5.5: fixed-procedure steps such as filing or updating a PR, fetching CI logs, or a rebase without conflicts.
+   - Mid-tier model, such as Sonnet 5.5: rebases with conflicts, merge trains, test pruning, and confirming that listed findings were fixed.
+   - The launching agent's model: implementation, review, and decisions that need judgement.
+
+   If effort is still open, choose a supported level based on the work. Use lower effort for routine, well-defined tasks and higher effort for complex decisions or difficult verification.
 
 If the host cannot provide the selected settings, identify the unavailable setting and let the user choose an alternative.

@@ -16,7 +16,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [blast-radius](blast-radius/SKILL.md) | Trace what a change could break beyond the diff and verify the key safety assumption by running real code. |
 | [choose-library](choose-library/SKILL.md) | Choose preferred libraries for web and app development, including UI, state, data fetching, animation, and AI. |
 | [clean-copy](clean-copy/SKILL.md) | Cut redundant labels, unnecessary hints, and fixed-bug warnings when writing or reviewing interface copy. |
-| [code-review](code-review/SKILL.md) | Review code, PRs, or whole repositories for actionable bugs, regressions, security issues, type-safety defects, and error-handling failures, with a deep audit mode for large sweeps. Report all substantiated findings without editing. |
+| [code-review](code-review/SKILL.md) | Review code, PRs, or whole repositories for actionable bugs, regressions, security issues, type-safety defects, and error-handling failures, with a deep audit mode for whole-repository or requested audits. Report all substantiated findings without editing. |
 | [commit](commit/SKILL.md) | Review, group, and commit local Git changes with clear messages and relevant checks. |
 | [component-canvas](component-canvas/SKILL.md) | Build a persistent, dev-only canvas page for exploring existing UI components and variants with pan, zoom, and per-component isolation. |
 | [debug-loop](debug-loop/SKILL.md) | Fix confirmed bugs and have an independent reviewer recheck the changes in a bounded loop. |
