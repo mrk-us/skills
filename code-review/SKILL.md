@@ -5,7 +5,9 @@ description: Review code, a PR, or a whole repository and list all substantiated
 
 # Code review
 
-Use this skill for a requested correctness review. For whole-repository audits or explicit deep-audit requests, follow [deep-audit.md](references/deep-audit.md) using the defect categories, severity rubric, and output format below. Otherwise, review in a single pass at any size: work through the stages below yourself in order, inspect the selected snapshot, and report every substantiated in-scope bug. For a large scope, take it in subsystem batches within the same pass. Keep the reviewed files unchanged. When called from a repair workflow, return findings to the owner for disposition. A cleanup or change summary is a separate deliverable.
+Use this skill for a requested correctness review. Keep the reviewed files unchanged. When called from a repair workflow, return findings to the owner for disposition. A cleanup or change summary is a separate deliverable.
+
+For whole-repository audits or explicit deep-audit requests, follow [deep-audit.md](references/deep-audit.md) using the defect categories, severity rubric, and output format below. Otherwise, review in a single pass at any size: work through the stages below yourself in order, inspect the selected snapshot, and report every substantiated in-scope bug. For a large scope, take it in subsystem batches within the same pass.
 
 ## Stage 1: Establish scope and snapshot
 
@@ -102,7 +104,7 @@ For each candidate finding:
 4. Respect source visibility: when a decisive control lives outside the repository, such as deployment config, proxy policy, provider settings, or production data counts, do not assume it is present or absent. Record the exact missing fact and a safe owner check as a verification gap.
 5. Check affected consumers before suggesting the smallest source change that enforces the missing invariant at the last trusted decision point.
 6. Search the scope for other instances of the same mistake, such as the same missing check or misuse of one API in sibling handlers. Group every instance under one finding ID, even when each needs its own edit, so one repair round can close the whole class.
-7. Discard disproven, unsupported, duplicate, and unrelated findings. Keep unresolved material concerns as verification gaps rather than counting them as confirmed bugs, and never assign severity to a verification gap.
+7. Discard disproven, unsupported, duplicate, and unrelated findings. Keep unresolved material concerns as verification gaps rather than counting them as confirmed bugs.
 
 For change reviews, distinguish defects introduced or exposed by the changes from unrelated pre-existing issues. For named-file reviews, assess the requested code even when it has no recent diff. Report each root cause once, listing its affected locations.
 
@@ -117,7 +119,7 @@ Assign severity only to confirmed findings, based on demonstrated impact and rea
 | Medium   | A supported case fails or a concrete type-safety, diagnostic, or recovery defect materially weakens the affected flow. |
 | Low      | A localized correctness or diagnostic defect with limited impact.                                                      |
 
-High versus Medium discriminator: does the demonstrated result fully defeat an explicit control or core invariant with concrete damage, or only weaken it under narrower conditions? An unsafe-looking pattern or theoretical worst case alone does not justify severity. If there are no substantiated bugs, say so and retain any verification gaps.
+High versus Medium discriminator: does the demonstrated result fully defeat an explicit control or core invariant with concrete damage, or only weaken it under narrower conditions? An unsafe-looking pattern or theoretical worst case alone does not justify severity.
 
 ## Stage 5: Report findings and coverage
 

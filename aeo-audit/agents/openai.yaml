@@ -1,4 +1,6 @@
 interface:
-  display_name: "AEO Audit"
+  display_name: "AEO audit"
   short_description: "Measure and improve visibility in AI answers"
   default_prompt: "Use $aeo-audit to audit my product's visibility in AI answers, prioritize fixes, and set up a repeatable baseline."
+policy:
+  allow_implicit_invocation: false

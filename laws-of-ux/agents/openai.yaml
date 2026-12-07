@@ -1,5 +1,6 @@
 interface:
   display_name: "Laws of UX"
   short_description: "Behavioral principles for interface decisions"
+  default_prompt: "Use $laws-of-ux to review this interface flow and apply the Laws of UX that explain its friction."
 policy:
   allow_implicit_invocation: true

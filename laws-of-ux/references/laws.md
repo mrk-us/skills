@@ -1,6 +1,6 @@
 # Laws of UX reference
 
-Adapted from [Laws of UX](https://lawsofux.com/) by Jon Yablonski. Apply a law only when it explains a real problem or supports a concrete design decision.
+Adapted from [Laws of UX](https://lawsofux.com/) by Jon Yablonski.
 
 ## Cognitive load and decision making
 
@@ -13,7 +13,7 @@ Decision time increases with the number and complexity of choices.
 
 ### Miller's Law
 
-People can keep only a limited number of items in working memory. The classic formulation uses `7 +/- 2`, but treat that as a historical framing rather than a target.
+People can keep only a limited number of items in working memory. The classic formulation is `7 +/- 2`.
 
 - Apply when designing navigation, onboarding steps, feature lists, or data tables.
 - Consider chunking information, adding perceptual groups, or moving information out of memory and into the interface.
@@ -94,7 +94,7 @@ The time needed to reach a target depends on its size and distance.
 
 ### Doherty threshold
 
-Fast feedback helps people stay engaged with a task. The common `400ms` reference is a design prompt, not a guarantee.
+Fast feedback helps people stay engaged with a task. The common reference is `400ms`.
 
 - Apply when actions feel sluggish, loading feedback is absent, or perceived performance is poor.
 - Respond immediately with state feedback, use optimistic UI only when failure can be handled safely, and use progress or skeleton states when work takes longer.
@@ -168,10 +168,10 @@ An element that differs from its peers is more likely to be noticed and remember
 
 ### Pareto principle
 
-A small portion of features or flows often accounts for most use or value.
+A small portion of features or flows, classically `80/20`, often accounts for most use or value.
 
 - Apply when prioritizing features, improvements, or an initial product scope.
-- Use product evidence to find the high-value paths and optimize those first. Do not assume an `80/20` split without data.
+- Use product evidence to find the high-value paths and optimize those first.
 
 ### Flow
 
@@ -192,7 +192,7 @@ People often begin using a product instead of reading instructions first.
 Work tends to expand to fill the time available.
 
 - Apply when a task benefits from a meaningful time box or a clear estimate.
-- Set honest expectations and helpful constraints. Do not create false urgency.
+- Set honest expectations and helpful constraints.
 
 ### Chunking
 

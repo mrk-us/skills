@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Polish AI-generated code toward the simplest clear implementation that meets the requirements. Remove unnecessary indirection, chatter, and noise while preserving intent, behavior, and public contracts. Adequate code needs no cleanup.
 
-A cleanup request authorizes behavior-preserving edits within the selected scope. Honor read-only or proposal-only restrictions. Do not silently change application logic if you notice a real bug; leave the logic intact and note the suspected bug briefly in the handoff.
+A cleanup request authorizes behavior-preserving edits within the selected scope. Honor read-only or proposal-only restrictions. If you notice a real bug, leave the logic intact and note the suspected bug briefly in the handoff.
 
 ## Establish scope
 
@@ -58,7 +58,7 @@ Apply these TypeScript conventions after checking consumers that compare or seri
 
 - Throw standard `Error` objects rather than strings.
 - Handle expected UI failures with user-friendly messaging; log only when actionable.
-- Use `console.error` for failures needing investigation, `console.warn` for recoverable notable issues, and avoid `console.log` in committed app code (or use equivalent levels in a structured logger).
+- Use `console.error` for failures needing investigation, `console.warn` for recoverable notable issues, and keep `console.log` out of committed app code (or use equivalent levels in a structured logger).
 
 Preserve intentional boundary translation, cleanup/finally behavior, retry policy, and security-sensitive redaction.
 
@@ -66,7 +66,7 @@ Preserve intentional boundary translation, cleanup/finally behavior, retry polic
 
 Remove excessive module mocking where a real dependency seam is practical, tests coupled to implementation details, assertions that cannot fail meaningfully, bloated generated setup helpers, trivial language/framework tests, and noisy snapshots where a focused assertion is clearer.
 
-Prefer real interfaces, injected dependencies, lightweight fakes, and behavior-level assertions. Focus on slop introduced in scope; do not rewrite an established test architecture or weaken assertions to make tests pass.
+Prefer real interfaces, injected dependencies, lightweight fakes, and behavior-level assertions. Focus on slop introduced in scope. Keep the established test architecture, and keep assertions at full strength rather than weakening them to make tests pass.
 
 ## Verify and report
 
@@ -79,4 +79,4 @@ Open with one summary line: `Assessed N files, applied M cleanups, checks passed
    Removed temporary label objects created only to feed a second map.
 ```
 
-Close with one short Checks line noting what ran and any unverified behavior, plus any suspected bugs noticed in passing without altering them.
+Close with one short Checks line noting what ran and any unverified behavior, plus any suspected bugs noticed in passing.

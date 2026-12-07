@@ -1,7 +1,5 @@
 # Voice, tone, and motivation
 
-Use this reference when the task involves establishing a voice, changing tone, persuading someone to act, or writing copy for a new product without an established content system.
-
 ## Build a working voice
 
 Voice is the product's consistent character. Tone is how that character responds to the current situation.
@@ -46,7 +44,6 @@ Use their language when reliable research exists. Paraphrase it into the product
 | Success | Clear, positive, forward-looking |
 | User-correctable error | Calm, specific, constructive |
 | Product failure | Accountable, plain, recovery-focused |
-| Payment, privacy, security, or data loss | Serious, explicit, free of wit |
 | Repeated expert workflow | Professional, terse, stable |
 
 Personality should never delay comprehension. A product can be warm without being cute, and professional without sounding legalistic.
@@ -55,7 +52,7 @@ Personality should never delay comprehension. A product can be warm without bein
 
 - Write what a capable person would say aloud in the same situation.
 - Address the reader directly when it makes the sentence clearer.
-- Prefer active constructions and concrete subjects.
+- Prefer active constructions, concrete subjects, and concrete verbs.
 - Replace internal process language with the person's goal and outcome.
 - Use questions only when answering them naturally moves the interaction forward.
 - Read the string aloud. If it sounds like a form letter, rewrite it.
@@ -74,6 +71,6 @@ At an important decision point, use one or two of these when they are true and m
 - the fact that a choice can be changed later;
 - truthful, current social proof that helps reduce uncertainty.
 
-Keep ordinary operational controls conventional. A button such as "Save" or "Continue" is often clearer than a sales line. Value-focused labels are most useful for entry points and conversion decisions where the benefit is otherwise easy to lose.
+Value-focused labels are most useful for entry points and conversion decisions where the benefit is otherwise easy to lose.
 
-Protect the long-term relationship. A short-term lift does not justify confirmshaming, fear, false urgency, or a refusal label that insults the person. The copy should leave them feeling informed even when they choose no.
+Protect the long-term relationship within the limits in [Preserve agency and trust](../SKILL.md#preserve-agency-and-trust). The copy should leave them feeling informed even when they choose no.

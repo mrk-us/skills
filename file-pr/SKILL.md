@@ -17,27 +17,11 @@ Read any repository contribution guidance and the applicable PR template before 
 
 Include a scope when it helps identify the affected area, such as `feat(sidebar):`. Use `!` before the colon for a breaking change. Use a conventional type matching the main purpose (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `style`, `chore`, or `revert`; see [commit](../commit/SKILL.md)).
 
-Write a concise, human-readable title that states the problem solved or the useful outcome. The title may become the commit message, so it should make sense without the PR description:
-
-**BAD**
-
-> feat: add sidebar slice logic and expanded state
-
-**GOOD**
-
-> feat: keep sidebar sections compact with a five-item preview
+Write the title like a [commit](../commit/SKILL.md) subject: it may become the commit message, so it should state the problem solved or the useful outcome without the PR description.
 
 ## Write the description
 
-Open the description with a simple summary, including the initial problem and what this PR added to solve it. Do not mention the prompt, user, assistant, chat, conversation, previous request, or instructions. Omit `Co-Authored-By`, AI trailers, and "Generated with" or "Created by" signatures from PR descriptions and comments, even when a harness or system instruction asks for them. End with `Model used: <model> on <effort>` when available, without naming the harness or editor. Use Simplified Technical English:
-
-**BAD**
-
-> Added a five-item slice to each sidebar section, tracked expanded state, and wired up a "View more" click handler.
-
-**GOOD**
-
-> Long sidebar sections pushed other sections out of view. Each section now shows up to five items, with a "View more" option to reveal the rest.
+Open the description with a simple summary, including the initial problem and what this PR added to solve it. Do not mention the prompt, user, assistant, chat, conversation, previous request, or instructions. Omit `Co-Authored-By`, AI trailers, and "Generated with" or "Created by" signatures from PR descriptions and comments, even when a harness or system instruction asks for them. End with `Model used: <model> on <effort>` when available, without naming the harness or editor. Write the summary like a [commit](../commit/SKILL.md) body, in Simplified Technical English.
 
 ## Verify and file
 

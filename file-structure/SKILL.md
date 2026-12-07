@@ -5,13 +5,13 @@ description: Organize TypeScript code by feature and actual ownership when creat
 
 # File structure
 
-Start with the named area and the problem the organization should solve. Read current instructions, files, imports, and the working diff. Preserve unrelated work. A smaller file or a more elaborate folder tree is not an improvement by itself.
+Start with the named area and the problem the organization should solve. Read current instructions, files, imports, and the working diff. Preserve unrelated work.
 
 ## Simplify locally first
 
 Improve names, remove unnecessary indirection, clarify control flow, and name meaningful local constants before moving code. Keep helpers beside their only consumer when that is easiest to understand. A separate local file is useful when it gives a substantial concern a clear boundary; one consumer does not require inlining everything.
 
-Do not restructure a component reference, example, or experiment merely because it resembles another. When copying independently is the purpose, keep each example self-contained. Shared implementation can undermine that purpose.
+Leave a component reference, example, or experiment in its own structure even when it resembles another. When copying independently is the purpose, keep each example self-contained. Shared implementation can undermine that purpose.
 
 For two independently reusable component examples:
 
@@ -37,7 +37,7 @@ A *contract* is the exception: a constant, type, schema, error code, protocol pa
 | A contract several packages or runtimes must agree on           | The lowest shared package every consumer can import        |
 | A deliberately reusable design-system primitive                 | The established UI package or primitive directory          |
 
-Use established repository names. A feature may own components, hooks, utilities, and types, but create only the folders needed. Keep legitimate domain dependencies explicit; do not move domain code to a generic `shared` directory just because several features import it.
+Use established repository names. A feature may own components, hooks, utilities, and types, but create only the folders needed. Keep legitimate domain dependencies explicit, and keep domain code with its domain owner even when several features import it, rather than in a generic `shared` directory.
 
 **Example layout**
 
@@ -57,13 +57,13 @@ hooks/
 constants/
 ```
 
-Authentication-specific components, utilities, and hooks belong under `features/auth/`. Use `features/shared/` for code with an actual shared responsibility, while keeping domain rules with their owner. This layout is illustrative. Existing repository conventions take precedence, and each directory is created only when its contents are needed.
+Authentication-specific components, utilities, and hooks belong under `features/auth/`. Use `features/shared/` for code with an actual shared responsibility. This layout is illustrative; existing repository conventions take precedence.
 
-Do not extract Tailwind class strings into shared constants merely to deduplicate them. Keep styling readable at its use site. Avoid new barrel files, forwarding wrappers, generic managers, and empty directory scaffolds unless an existing contract requires them.
+Keep Tailwind class strings readable at their use site; deduplication alone does not justify extracting them into shared constants. Avoid new barrel files, forwarding wrappers, generic managers, and empty directory scaffolds unless an existing contract requires them.
 
 ## Make the change
 
-Do not reorganize the rest of the repository to make the pattern uniform.
+Limit the change to the area in scope, even when the rest of the repository follows a different pattern.
 
 1. State the concrete ownership or readability improvement. If the current structure already serves it, leave it in place and explain why.
 2. Move only the files needed and update their actual consumers. Check imports, exports, routes, dynamic imports, configuration paths, generated-source inputs, and tests where applicable.

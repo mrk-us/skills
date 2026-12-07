@@ -1,6 +1,6 @@
 # Interface copy patterns
 
-Read only the sections that match the current surface. Each pattern starts with the uncertainty that the copy needs to remove.
+Each pattern starts with the uncertainty that the copy needs to remove.
 
 ## Sign-up, login, and account recovery
 
@@ -19,7 +19,7 @@ Answer four questions near the decision:
 - How often will it happen?
 - How can I change my mind?
 
-Ask after the person has enough context to judge the offer. State privacy and delivery claims precisely. Avoid preselected consent, vague "updates," and refusal text designed to embarrass.
+Ask after the person has enough context to judge the offer. State privacy and delivery claims precisely. Leave consent unselected by default, and name what people will receive instead of promising vague "updates."
 
 ## Contact and support
 
@@ -66,17 +66,17 @@ Do not make a dead end friendlier while leaving it a dead end. Give the person a
 
 ## Labels, hints, and placeholders
 
-A label identifies what belongs in a field or what a control changes. Keep it visible. A hint explains a non-obvious rule, reason, example, or consequence. Keep essential hints available while the person enters or reviews a value.
+A label identifies what belongs in a field or what a control changes. A hint explains a non-obvious rule, reason, example, or consequence.
 
-A placeholder may show a short example, a useful category, or a lightweight prompt. It should not repeat the label or carry a requirement that disappears on input. Leave the field empty when a placeholder adds no decision value.
+A placeholder may show a short example, a useful category, or a lightweight prompt. It should add to the label, not repeat it. Leave the field empty when a placeholder adds no decision value.
 
 For sensitive or unusual questions, explain why the information is needed, whether it is optional, how it will be used, and what the person gains by providing it. Reflect the real data flow and privacy policy.
 
 ## Buttons and nearby decision copy
 
-Routine buttons should name familiar actions such as "Save," "Edit," "Upload," or "Continue." Important entry or conversion buttons can pair the action with its relevant result when that improves the decision.
+Routine buttons keep familiar verbs such as "Save," "Edit," "Upload," or "Continue." Important entry or conversion buttons can pair the action with its relevant result when that improves the decision.
 
-For destructive or consequential actions, use the exact consequence on the primary button, such as "Delete workspace" or "Cancel subscription." Make the secondary choice equally clear. Avoid ambiguous pairs such as "Confirm" and "Cancel" when either word could refer to more than one thing.
+Beside a destructive or consequential primary button, such as "Delete workspace" or "Cancel subscription," make the secondary choice equally clear. Avoid ambiguous pairs such as "Confirm" and "Cancel" when either word could refer to more than one thing.
 
 Nearby copy can resolve one last concern such as price, trial terms, privacy, reversibility, or saved progress. Use it only when the concern is real and the claim is verified.
 

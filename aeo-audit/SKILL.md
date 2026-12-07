@@ -1,6 +1,7 @@
 ---
 name: aeo-audit
-description: Measure and improve how AI answers surface, cite, and recommend a company, product, or developer tool. Use for answer engine optimization (AEO), generative engine optimization (GEO), AI visibility audits, competitor share of voice, citation and factual accuracy analysis, regional and API-versus-consumer comparisons, AI referral attribution, and coding-agent recommendation, SDK installation, and API usability tests.
+description: Run an AEO, GEO, or AI visibility audit that measures and improves how AI answers and coding agents surface, cite, and recommend a company, product, or developer tool.
+disable-model-invocation: true
 ---
 
 # AEO audit
@@ -24,9 +25,9 @@ Stratify by persona, budget, country and language, use case, and purchase intent
 
 ## 3. Run and score the baseline
 
-Run hundreds of distinct questions for a full baseline across ChatGPT, Claude, Gemini, Perplexity, and available Google AI search surfaces. Track Google Search AI Overviews and AI Mode separately when available. Use provider APIs for scale and a matched sample of actual consumer experiences for validation. Treat Google consumer search surfaces and Gemini API as distinct surfaces. Run priority questions in the relevant countries using supported regional settings or permitted regional access. Record actual geography and requested market independently. Capture matched repeated samples to estimate variability and preserve exact prompts and settings.
+Run the baseline across ChatGPT, Claude, Gemini, Perplexity, and available Google AI search surfaces. Track Google Search AI Overviews, AI Mode, and the Gemini API as distinct surfaces. Use provider APIs for scale and a matched sample of actual consumer experiences for validation. Run priority questions in the relevant countries using supported regional settings or permitted regional access. Size, localize, and repeat the run as described in [design a comparable run](references/measurement.md#design-a-comparable-run).
 
-Record answers, raw citations, product entities, and explicit recommendation slots. Report mentions, citations, recommendations, position, and share of voice separately. Expand the tracked competitor set from the answers, resolve aliases, and rescore the baseline consistently. Surface valuable questions where the assistant recommends no product and questions where it cites the product's site without recommending it. Show observations, denominators, collection gaps, and variability. Inspect ambiguous recommendations, identities, and claims manually on a sample before relying on automated labels.
+Record and score answers with the [evidence records](references/measurement.md#evidence-records) and [segment scoring](references/measurement.md#score-each-segment), including competitor expansion and the label audit. Report mentions, citations, recommendations, position, and share of voice separately, with observations, denominators, collection gaps, and variability. Surface valuable questions where the assistant recommends no product and questions where it cites the product's site without recommending it.
 
 ## 4. Diagnose causes and prioritize fixes
 
@@ -40,10 +41,10 @@ Use the strongest findings to make or draft concrete fixes. Build pages around r
 
 For recurring third-party sources, identify the author, maintainer, or editor. Draft specific correction or inclusion requests with the exact outdated claim or editorial criteria, replacement wording, dated evidence, and canonical links. Track outreach status and verify the eventual edit. Send outreach only when explicitly authorized. Ask for accurate coverage and disclose material relationships.
 
-Review product claims and technical changes with the appropriate owner. Preview and verify changes, and ship within the authorized environment. Record deployment dates and URLs. Track AI referrals and conversion events through the existing analytics or CRM, using known referrers and voluntary self-reported attribution. Annotate site and model changes alongside the metrics.
+Review product claims and technical changes with the appropriate owner. Preview and verify changes, and ship within the authorized environment. Record deployment dates and URLs. Track AI referrals and conversion events through the existing analytics or CRM as described in [segment scoring](references/measurement.md#score-each-segment). Annotate site and model changes alongside the metrics.
 
 ## 6. Retest and deliver
 
-Rerun the original question IDs and comparable conditions once changes are observable. Report paired baseline and follow-up outcomes for visibility, recommendation position, citing domains, factual accuracy, and business outcomes where measured. Compare unchanged prompts to check market-wide or model-wide drift. Treat changes in an answer as observations, and document concurrent changes before assigning credit to a fix.
+Once changes are observable, rerun the original question IDs under the matched follow-up conditions in [design a comparable run](references/measurement.md#design-a-comparable-run). Report paired baseline and follow-up outcomes for visibility, recommendation position, citing domains, factual accuracy, and business outcomes where measured. Compare unchanged prompts to check market-wide or model-wide drift. Treat changes in an answer as observations, and document concurrent changes before assigning credit to a fix.
 
-Deliver a coverage table, baseline and follow-up scorecards, cited evidence, a prioritized fix backlog, and implementation status. Include coding-agent outcomes for developer tools. Set the next review cadence and rerun after material product, competitor, market, or model changes. Preserve the stable baseline while adding newly observed questions in a versioned cohort.
+Deliver a coverage table, baseline and follow-up scorecards, cited evidence, a prioritized fix backlog, and implementation status. Include coding-agent outcomes for developer tools. Set the next review cadence and rerun after material product, competitor, market, or model changes. Add newly observed questions in a versioned cohort beside the stable baseline.

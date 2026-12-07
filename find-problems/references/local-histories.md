@@ -20,6 +20,8 @@ Decode a few turns to verify the record shape, then read every eligible conversa
 
 Keep one compact entry per store with its cutoff, known date range, candidate conversation count, fully reviewed count, partial or unread count, confirmed mirrors and reasons for gaps. Use "unknown" when a denominator is unavailable. A missing store does not establish zero conversations.
 
-At batch boundaries retain the source, session ID, last reviewed record or turn and redacted findings, including a completion marker for sessions with zero findings. If the pass ends early, give the next transcript and record so the user can resume from the report.
+Batch large histories by stable conversation ID and split long threads at turn boundaries. Carry open incidents across batches. At batch boundaries retain the source, session ID, last reviewed record or turn and redacted findings, including a completion marker for sessions with zero findings. If the pass ends early, give the next transcript and record so the user can resume from the report.
 
-Identify the store or export by name, then cite the relative file or archive member and a line, message ID, or turn index. Keep the absolute home directory out of report text and link targets. For pasted text, cite the supplied conversation and turn. Use IDs alone when paths contain sensitive text. Verify the locator against the eligible transcript itself.
+## Cite evidence
+
+Identify the store or export by name, then cite the relative file or archive member and a line, message ID, or turn index. Keep the absolute home directory out of report text and link targets. For pasted text, cite the supplied conversation and turn. Use IDs alone when paths contain sensitive text. Verify each locator against the eligible transcript itself.

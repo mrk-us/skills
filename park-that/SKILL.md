@@ -5,15 +5,13 @@ description: Pause one specific line of work without losing its context while an
 
 # Park part of the work
 
-Treat the conversation as one evolving task unless the user clearly replaces or abandons it. Carry forward the current objective, active and parked lines of work, decisions, and constraints across follow-ups, overriding earlier instructions only where they conflict.
-
 ## Park the requested work
 
 1. Resolve "that" to the specific line of work. If two materially different interpretations remain, ask one short clarifying question before changing scope.
-2. Stop work on that line after the minimum needed to leave the current state coherent. Do not investigate, implement, polish, or validate it further. Do not discard partial work or make a commit unless asked.
+2. Stop work on that line once its current state is coherent. Keep partial work unless asked to discard it, and commit only when asked.
 3. Keep working on the other active parts of the task. If the parked line was the only remaining work, stop the implementation.
 
-Parking is not cancellation. Do not silently delete the item, treat it as completed, or resume it because adjacent work makes it convenient.
+Parking is not cancellation: keep the item until the user cancels it.
 
 ## Record the reminder
 
@@ -23,8 +21,6 @@ Add or update an explicit todo or working note in the current task list, plan, o
 - [ ] PARKED: <specific task>. Continue later from <current state>. Preserve <relevant decisions or constraints>.
 ```
 
-Name the deferred task directly; do not write only "parked item" or rely on a pronoun.
-
 ## Resume or cancel parked work
 
 - If a follow-up changes the parked task's requirements, update its reminder and keep it parked.
@@ -33,6 +29,6 @@ Name the deferred task directly; do not write only "parked item" or rely on a pr
 
 ## Hand off the task state
 
-Keep the reminder visible in later progress summaries and the final handoff alongside any open decisions while it remains parked. Use an existing durable project note when one is already part of the task; do not create repository files, issues, or external tasks solely for this reminder without authorization.
+Keep the reminder visible in later progress summaries and the final handoff alongside any open decisions while it remains parked. Use an existing durable project note when one is already part of the task; create repository files, issues, or external tasks for this reminder only with authorization.
 
 Distinguish `active`, `parked`, `completed`, and `cancelled` when reporting status. Never present parked work as a blocker or as finished.

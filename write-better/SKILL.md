@@ -1,7 +1,7 @@
 ---
 name: write-better
 description: >-
-  Rewrite or draft prose in a restrained narrative nonfiction voice with concrete detail, clear context, varied rhythm, and grounded atmosphere. Invoke only when the user explicitly calls $write-better.
+  Rewrite or draft prose in a restrained narrative nonfiction voice with concrete detail, clear context, varied rhythm, and grounded atmosphere.
 disable-model-invocation: true
 ---
 
@@ -13,23 +13,19 @@ A prose-revision skill: apply a restrained narrative-nonfiction voice to whateve
 
 1. Identify the raw material: a topic to write from scratch or existing text to rewrite.
 2. Preserve the source's facts, quotes, meaning, audience, and constraints unless the user asks you to change them. Never invent events, observations, quotations, or certainty for atmosphere.
-3. Find the strongest possible "cold open", a concrete scene, image, or moment, even in mundane material. If the source does not support a scene, open on the most precise physical fact available instead.
+3. Find the strongest possible "cold open" (see "Open in medias res" under [Structural rules](#structural-rules)), even in mundane material. If the source does not support a scene, open on the most precise physical fact available instead.
 4. Draft using the sentence-level and structural rules below.
 
 ## Choose the voice and tone
 
 - Confident, plain-spoken, quietly skeptical, understated. Never showy.
-- Trusts concrete, physical, sensory detail over abstraction or adjectives.
-- Moves fluidly between immediate scene and background context, but never mid-sentence. Switch only at clean breaks.
-- Dry, self-deprecating humor is welcome. Never mock the subject.
-- States facts plainly and flags speculation as speculation.
 
 | Element | Approach |
 |---|---|
-| Danger or stakes | Reported plainly; let facts carry weight, not adjectives |
+| Danger or stakes | Reported plainly; let facts carry weight |
 | Technical or complex material | Explained clearly, never dumbed down or jargon-heavy |
 | Loss, difficulty, or tragedy | Treated with gravity and specificity, using named particulars rather than generalities |
-| Wonder or impressiveness | Earned through detail, not adjectives |
+| Wonder or impressiveness | Earned through detail |
 | Institutions or bureaucracy | Mild, dry skepticism |
 | Uncertainty | Stated honestly and distinguished clearly from established fact |
 
@@ -79,7 +75,7 @@ Run the self-check before delivering.
 - [ ] Is uncertainty, if any, distinguished from fact?
 - [ ] Does it end on a resonant detail or wider point rather than a flat summary?
 
-Return the finished prose without a process preamble unless the user asks for explanation. If asked to explain your choices, point to specific techniques from "Annotate on request" rather than vague style talk.
+Return the finished prose without a process preamble unless the user asks for explanation.
 
 **Annotate on request**
 

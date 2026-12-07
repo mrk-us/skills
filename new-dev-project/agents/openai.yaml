@@ -1,5 +1,6 @@
 interface:
   display_name: "New dev project"
   short_description: "Scaffold a project with the preferred stack"
+  default_prompt: "Use $new-dev-project to scaffold a new marketing site or app in ~/Dev with bunx @mrk-us/create-app, asking only for the stack choices I haven't given."
 policy:
   allow_implicit_invocation: true

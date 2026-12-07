@@ -1,7 +1,5 @@
 # Friction, prevention, and complex systems
 
-Use this reference when reviewing a flow, preventing errors, writing for expert software, or implementing copy across multiple states.
-
 ## Find where words can help
 
 Friction usually appears as delay, hesitation, misunderstanding, concern, error, or abandonment. Prefer evidence from:
@@ -27,7 +25,7 @@ Replace an unfamiliar term with a plain one when precision survives. Otherwise e
 
 Use interaction constraints before instructions where possible. Accept common input formats, disable impossible dates, preserve entered values, show remaining character count, and validate while correction is easy.
 
-When a rule must be written, put it before the error and keep it visible:
+When a rule must be written, put it before the error:
 
 - required versus optional fields;
 - accepted format and whether punctuation is needed;
@@ -36,13 +34,13 @@ When a rule must be written, put it before the error and keep it visible:
 - irreversible effects and dependencies;
 - real-world consequences after the person leaves the interface.
 
-Explain the smallest set of constraints the person needs. A wall of preventive copy creates its own friction.
+Prune that list with [clean-copy](../../clean-copy/SKILL.md). A wall of preventive copy creates its own friction.
 
 ## Decide whether copy or UX owns the problem
 
 Copy can name a concept, explain a necessary rule, set expectations, and show a recovery path. It cannot repair a misleading information hierarchy, an ambiguous control, a hidden option, or a process with needless steps.
 
-If the explanation becomes long, check whether the interface can reveal information progressively, replace text with a clearer control, remove the constraint, or split the task. Keep information that determines success visible. Secondary education can live in a tooltip, disclosure, or direct link to the exact help topic.
+If the explanation becomes long, check whether the interface can reveal information progressively, replace text with a clearer control, remove the constraint, or split the task. Secondary education can live in a tooltip, disclosure, or direct link to the exact help topic.
 
 ## Write for complex and expert systems
 
@@ -82,7 +80,7 @@ Include only states the component can actually enter. Do not invent product beha
 
 ## Verify implemented copy
 
-Use the verification methods authorized for the task. Check what can be observed and state what remains unverified.
+Use the verification methods authorized for the task.
 
 - Trace the changed state transitions against the implementation.
 - Confirm that copy matches actual validation, permissions, pricing, timing, and recovery behavior.

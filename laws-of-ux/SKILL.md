@@ -1,12 +1,12 @@
 ---
 name: laws-of-ux
 description: >-
-  Apply behavioral psychology and Laws of UX when designing, implementing, or reviewing user interfaces and user flows. Use for UI/UX design and frontend implementation involving navigation, information architecture, forms, onboarding, checkout, dashboards, settings, pricing, choice complexity, grouping, hierarchy, interaction targets, feedback, loading states, progress, error recovery, or perceived usability. Also trigger on Hick's Law, Fitts's Law, Miller's Law, Jakob's Law, Gestalt principles, cognitive load, decision fatigue, and Laws of UX. Do not use for backend-only work or visual assets with no interface behavior.
+  Apply Laws of UX and behavioral psychology when designing, building, or reviewing interface flows and choices. Use for choice complexity, cognitive load, grouping and hierarchy, interaction targets, feedback and loading states, progress, error recovery, or named laws such as Hick's, Fitts's, Miller's, Jakob's, or Gestalt. Not for backend-only work or visual assets with no interface behavior.
 ---
 
 # Apply the Laws of UX
 
-Use the laws as diagnostic lenses for interface decisions. They explain likely user behavior, but they are not a checklist and do not override user research, accessibility requirements, product constraints, or direct evidence.
+Use the laws as diagnostic lenses that explain likely user behavior. User research, accessibility requirements, product constraints, and direct evidence override them.
 
 ## Choose useful principles
 
@@ -36,6 +36,6 @@ Values such as `7 +/- 2` items or a `400ms` response are memorable heuristics, n
 
 ## Verify and explain the result
 
-Verify the affected path at the level authorized by the task. Do not expand a focused implementation into a broad UX audit.
+Verify the affected path at the level the task authorizes, keeping a focused implementation from growing into a broad UX audit.
 
-Name a law in the user-facing explanation only when the name improves the decision. Otherwise, explain the user effect in plain language.
+Explain the user effect in plain language. Name a law only when the name improves the decision.

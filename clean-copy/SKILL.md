@@ -1,23 +1,23 @@
 ---
 name: clean-copy
-description: Prune redundant or distracting interface text when writing UI copy, deciding which labels, hints, or messages to cut or tighten, or when the user says "clean copy" or "cleanup copy". Use microcopy when explicitly drafting new product wording.
+description: Cut or tighten interface text that does not earn its place. Use when writing UI copy, deciding which labels, hints, or messages to cut, or when the user says "clean copy" or "cleanup copy"; use microcopy to draft new wording.
 ---
 
 # Clean copy
 
-Cut interface text that does not earn its place on screen. Most bad UI copy is not badly written; it should not exist at all. Ask **should this exist** before editing wording for tone.
+Cut interface text that does not earn its place on screen. Ask **should this exist** before editing wording for tone. [Microcopy](../microcopy/SKILL.md) owns drafting, state coverage, voice, and ethics.
 
 ## Inspect copy in context
 
-Read every candidate string alongside the surrounding label, value, control, and state. Redundancy is invisible in isolation. Preserve product terminology, accessibility labels, and required legal or safety notices.
+Read every candidate string alongside the surrounding label, value, control, and state. Redundancy is invisible in isolation.
 
 ## Apply the four-rung ladder
 
-Walk each string down these rungs in order. Stop at the first rung that fires and cut or rewrite.
+Test each string against rungs 1 to 3 in order and stop at the first that fires. Then make the cut or rewrite as rung 4 describes.
 
 ### 1. Does this need to surface at all?
 
-Cut copy that answers a question the user would never have asked unprompted. Answering an unasked question plants doubt instead of helping.
+Cut copy that answers a question the user would never have asked unprompted, and let the UI speak for itself. Answering an unasked question plants doubt instead of helping.
 
 **BAD**
 
@@ -25,7 +25,7 @@ Cut copy that answers a question the user would never have asked unprompted. Ans
 
 **GOOD**
 
-> Cut the caption; let the preview speak for itself.
+> (no caption)
 
 ### 2. Does the label or caption add meaning?
 
@@ -37,11 +37,11 @@ Keep a caption only when the control or value is meaningless without it. Cut hin
 
 **GOOD**
 
-> Retry limit (keep bare units such as "30 seconds" when the value needs a unit)
+> Retry limit
 
 ### 3. Does it pre-empt a fixed bug or defend a design choice?
 
-Cut copy that rules out an old bug, apologizes for normal behavior, or hedges about something that works. The fix for a bug is the fix, not a caption about the fix.
+Cut copy that rules out an old bug, apologizes for normal behavior, or hedges about something that works.
 
 **BAD**
 
@@ -57,16 +57,15 @@ Cut whole clauses rather than polishing filler words. If nothing load-bearing re
 
 ## Keep load-bearing copy
 
-Preserve copy when the user genuinely cannot act without it:
+Preserve product terminology, accessibility labels, and required legal or safety notices. Also preserve copy the user genuinely cannot act without:
 
-- A real consequence at the moment of choosing (under a destructive button: "Anything not yet synced is lost."). Keep the consequence; cut instructions telling the user when they are allowed to click.
+- State copy that microcopy's [state model](../microcopy/references/friction-and-systems.md#cover-the-state-model) requires, such as a destructive consequence ("Anything not yet synced is lost.") or an empty state's next action ("No projects yet. Create one and it will appear here."). Cut instructions telling the user when they are allowed to click.
 - A compatibility or scope fact the UI does not otherwise show ("Works with keys issued after March; older keys need rotating first.").
-- What an empty state means and the next action ("No projects yet. Create one and it will appear here.").
-- Units, scale, or format on a bare value.
+- Units, scale, or format on a bare value, such as "30 seconds".
 
 ## Verify and hand off
 
-When reviewing a batch without editing, list only failing strings in a flat numbered list (no horizontal dividers):
+When reviewing a batch without editing, list only failing strings in a flat numbered list:
 
 ```text
 1. settings-form.tsx:42, Rung 2
@@ -74,4 +73,4 @@ When reviewing a batch without editing, list only failing strings in a flat numb
    Change: cut
 ```
 
-Do not rewrite copy that passes. When editing UI directly, verify affected components still build and read cleanly in context, and summarize what was cut or rewritten.
+Leave passing copy unchanged. When editing UI directly, verify affected components still build and read cleanly in context, and summarize what was cut or rewritten.

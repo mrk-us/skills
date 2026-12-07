@@ -4,7 +4,7 @@ Use this mode for whole-repository audits or explicit requests for a deep audit 
 
 Use at most four workers for the whole audit: up to three for discovery and one for revalidation. A longer run is the expected cost.
 
-Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs. Keep all reviewed files unchanged.
+Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs.
 
 ## Phase 1: Surface inventory and threat brief
 
@@ -14,7 +14,7 @@ Before inspecting implementation details, build a compact repository brief and a
 2. **Record project-specific patterns and known false positives.** Note intentional design choices (such as intentionally public routes, trusted internal-only helpers, or local-repo execution boundaries) so downstream workers do not waste tokens flagging accepted behavior.
 3. **Build and gate the file manifest.** Expand every in-scope surface into a concrete list of files. Confirm that no sensitive surface has zero files in the manifest. Record any intentionally excluded directories and the reason.
 
-Do not begin discovery until the manifest and threat brief are complete.
+Complete the manifest and threat brief before discovery begins.
 
 ## Phase 2: Sharded small-batch discovery
 
@@ -27,7 +27,7 @@ Do not ask one agent to skim the entire manifest in a single context window.
 
 ## Phase 3: Adversarial revalidation
 
-Never rely on the discovery pass alone. Run a fresh read-only revalidation pass over all candidate findings in one worker, working through them by subsystem, to eliminate false positives and overstated severities:
+Run a fresh read-only revalidation pass over all candidate findings in one worker, working through them by subsystem, to eliminate false positives and overstated severities:
 
 1. **Re-read the source and callers.** Verify the candidate against the actual files on disk, including unchanged middleware, wrappers, boundary validators, database constraints, and recent git history.
 2. **Apply the threat-model gate.** Discard or downgrade theoretical edge cases (such as polynomial ReDoS on tiny local inputs) and issues already accepted by the project's threat brief.
@@ -35,7 +35,7 @@ Never rely on the discovery pass alone. Run a fresh read-only revalidation pass 
    - `true-positive`: confirmed bug on the reviewed snapshot with reachable trigger and concrete impact.
    - `false-positive`: disproven by code, middleware, callers, or threat model.
    - `fixed`: already resolved on the target revision or commit history.
-   - `verification-gap`: decisive control lives outside the repository (deployment config, proxy policy, provider settings, or production data). Never assign severity to a verification gap.
+   - `verification-gap`: decisive control lives outside the repository (deployment config, proxy policy, provider settings, or production data).
 
 ## Phase 4: Root-cause clustering and handoff
 

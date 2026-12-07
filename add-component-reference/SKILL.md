@@ -9,7 +9,7 @@ Target `~/Dev/components-reference` unless the user identifies another checkout 
 
 ## Capture the requested variant
 
-Read the named source and its supporting styles. Resolve the source from the supplied path or available local context. If the source is inaccessible, explain the missing input rather than inventing an approximation. Fetch a supplied web reference through an available read-only tool; browser or computer control needs explicit approval.
+Read the named source, resolved from the supplied path or local context, and its supporting styles. If the source is inaccessible, name the missing input instead of approximating it. Fetch a supplied web reference with a read-only tool or the browser.
 
 Keep the requested name, defaults, timing, rotations, sizing, colors, copy, and interactions. Treat later corrections as cumulative. If asked to preserve the "original," use the requested earlier revision or source, not an already edited copy. Retain both gallery entries when duplicating a variant.
 
@@ -25,7 +25,7 @@ Keep the requested name, defaults, timing, rotations, sizing, colors, copy, and 
 
 Add the component, unique slug, title, short description, and imported generated prompt to `apps/app/features/references/registry.tsx`. Follow the current entry shape.
 
-Run `bun run generate:references` from `apps/app`. It writes `agent.generated.ts` from each reference's source and uses a source hash to skip unchanged examples. Do not hand-edit the generated prompt. Inspect the changed prompt for the requested variant and its dependencies. Restore no unrelated changes blindly; investigate unexpected generation diffs first.
+Run `bun run generate:references` from `apps/app`. It writes `agent.generated.ts` from each reference's source and uses a source hash to skip unchanged examples. Do not hand-edit the generated prompt. Inspect the changed prompt for the requested variant and its dependencies. Investigate unexpected generation diffs before reverting any.
 
 Check that every local dependency needed to recreate the example is included or mapped in the prompt. The current generator follows TypeScript sources within the references tree, but a CSS module import alone does not include that stylesheet's contents. If the new example needs missing source coverage, make a focused generator fix so the generated prompt is complete. Keep source hashing and unchanged-file skipping intact.
 
@@ -33,6 +33,6 @@ Check that every local dependency needed to recreate the example is included or 
 
 Use the repository's scoped formatting and type checks. Confirm the gallery registration resolves and the generated prompt contains the necessary source. If the generator changed, test source inclusion and unchanged-source skipping with a temporary fixture.
 
-Only start a development server or use browser verification when authorized. If approved, check the actual gallery entry, its motion or interaction, and relevant themes or sizes. Otherwise state that visual behavior remains unverified.
+Start or reuse the development server and check the actual gallery entry in the browser: its motion or interaction, and relevant themes or sizes. If that is blocked, state that visual behavior remains unverified.
 
-Report the reference name, preserved or exposed options, and checks performed. Do not commit, push, or publish unless requested.
+Report the reference name, preserved or exposed options, and checks performed.
