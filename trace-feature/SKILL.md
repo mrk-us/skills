@@ -1,7 +1,7 @@
 ---
 name: trace-feature
-description: Trace one feature in a repository to its implementation, dependencies, and reusable pieces.
-disable-model-invocation: true
+description: Trace one feature in a repository to its implementation, dependencies, and reusable pieces. Use when user asks to 'trace a feature' or 'investigate how this repo does it'.
+disable-model-invocation: false
 ---
 
 # Trace feature

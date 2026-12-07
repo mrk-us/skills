@@ -5,11 +5,14 @@ description: Use $orchestrate, "orchestrate", or "orchestrate this" to make this
 
 # Orchestrate
 
+ORCHESTRATOR_MODEL=`Fable 5.2`
+SUBAGENT_MODEL=`Opus 5.5`
+
 Activate orchestration in the current thread when the user requests it, including midway through a conversation. A question or quotation about the skill is not an invocation. Once active, apply the main-thread instructions on every turn until the user asks to stop orchestrating. Completing or cancelling a task ends only that assignment. Children follow their assigned roles.
 
 ## Model and effort
 
-Use Fable 5.2 for the background orchestrator and Opus 5.5 for implementation and review workers. Choose other workers' models by role as described in [delegate](../delegate/SKILL.md). An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
+Use ORCHESTRATOR_MODEL for the background orchestrator and SUBAGENT_MODEL for implementation and review workers. Choose other workers' models by role as described in [delegate](../delegate/SKILL.md). An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
 
 The orchestrator chooses medium or high effort for its own work and for each worker. Use medium for well-defined tasks and high for complex dependencies or difficult verification. If the host fixes effort at launch, the main thread applies this rule to the orchestrator's initial effort. Set the model and effort on each launch. If the host cannot provide the selected settings, report which setting is unavailable and let the user choose an alternative.
 
