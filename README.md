@@ -32,7 +32,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [microcopy](microcopy/SKILL.md) | Explicitly invoke to write or revise interface wording. |
 | [new-dev-project](new-dev-project/SKILL.md) | Scaffold new apps and marketing sites in `~/Dev` with `bunx @mrk-us/create-app` and guide stack choices. |
 | [orchestrate](orchestrate/SKILL.md) | Say "orchestrate" or "orchestrate this" once per main thread. Later requests reuse the orchestrator for related work or start a new one for an independent task. |
-| [own-this](own-this/SKILL.md) | Own deliverables through verification. Say "orchestrate and own this" to assign that ownership to the background orchestrator. |
+| [own-this](own-this/SKILL.md) | Finish a task end to end in one agent, deciding routine questions and reviewing the result. Say "own this and delegate" to allow workers, or "orchestrate and own this" to assign ownership to the background orchestrator. |
 | [park-that](park-that/SKILL.md) | Defer a specific line of work with a clear continuation reminder while preserving the active task. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
 | [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |
