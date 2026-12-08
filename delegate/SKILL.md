@@ -20,10 +20,10 @@ Choose the model and effort independently for each child, in this order.
 1. Apply each setting the user specified for that role in the original prompt or a later correction. Honor an explicit provider choice as well.
 2. For each setting still open, apply the calling skill's policy for that role. Carry that policy and the user's overrides in the brief when a child will launch its own workers.
 3. If the model is still open, choose it by role from the models the host offers:
-   - Code review and rechecks: follow the default reviewer model and effort policy in [debug-loop](../debug-loop/SKILL.md).
-   - Feature tracing with [trace-feature](../trace-feature/SKILL.md): `Gemini 4 Neon` on low effort.
-   - Smallest capable model, such as `Haiku 5.5` on medium or high effort: fixed-procedure steps such as filing or updating a PR, fetching CI logs, or a rebase without conflicts.
-   - Mid-tier model, such as `Sonnet 5.5` on medium effort only: well-scoped, low-ambiguity coding slices following an existing pattern or clear spec, rebases with conflicts, merge trains, and test pruning. Do not bump `Sonnet 5.5` to high effort; escalate straight to `Opus 5.5` on medium instead.
+   - Code review and rechecks: follow the default reviewer model and effort policy in [code-review](../code-review/SKILL.md).
+   - Advisory research and tracing with `Gemini 4 Neon`: deep feasibility, architectural, or trade-off research on high effort, and feature tracing with [trace-feature](../trace-feature/SKILL.md).
+   - Smallest capable model, such as `Haiku 5.5` on medium or high effort: fixed-procedure steps such as filing or updating a PR, fetching CI logs, conflict-free rebases, and quick factual or API-doc lookups.
+   - Mid-tier model, such as `Sonnet 5.5` on medium effort only: well-scoped, low-ambiguity coding slices following an existing pattern or clear spec, broad codebase mapping and read-only discovery sweeps, rebases with conflicts, merge trains, and test pruning. Do not bump `Sonnet 5.5` to high effort; escalate straight to `Opus 5.5` on medium instead.
    - Strongest implementation model, such as `Opus 5.5` (or the launching agent's model): standard implementation on medium effort, complex multi-file or architectural work on high effort, and very complex work on xhigh effort.
 
    If effort is still open, choose a supported level based on the work. Use lower effort for routine, well-defined tasks and higher effort for complex decisions or difficult verification.

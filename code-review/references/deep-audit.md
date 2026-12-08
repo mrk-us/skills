@@ -2,7 +2,7 @@
 
 Use this mode for whole-repository audits or explicit requests for a deep audit or a high-recall security and correctness sweep. Use the standard single-pass workflow in [SKILL.md](../SKILL.md) for PRs of any size, commit ranges, and targeted file reviews.
 
-Run at most three discovery workers in parallel, give each worker at most three to four batches of 5 to 8 files, and start a fresh worker for remaining batches so context does not swell across a large repository. Use one worker for revalidation. A longer run is the expected cost.
+Run at most three discovery workers in parallel, give each worker at most three to four batches of 5 to 8 files, and start a fresh worker for remaining batches so context does not swell across a large repository. Use one worker for revalidation. Use the default reviewer model policy in [SKILL.md](../SKILL.md) for discovery and revalidation workers unless the user specifies another model. A longer run is the expected cost.
 
 Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs.
 

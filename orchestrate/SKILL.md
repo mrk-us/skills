@@ -5,16 +5,13 @@ description: Use $orchestrate, "orchestrate", or "orchestrate this" to make this
 
 # Orchestrate
 
-ORCHESTRATOR_MODEL=`Fable 5.2`
-SUBAGENT_MODEL=`Opus 5.5`
-
 Activate orchestration in the current thread when the user requests it, including midway through a conversation. A question or quotation about the skill is not an invocation. Once active, apply the main-thread instructions on every turn until the user asks to stop orchestrating. Completing or cancelling a task ends only that assignment. Children follow their assigned roles.
 
 ## Model and effort
 
-Use ORCHESTRATOR_MODEL on high effort for the background orchestrator and SUBAGENT_MODEL for implementation workers. Use the reviewer policy in [debug-loop](../debug-loop/SKILL.md) for code reviews and rechecks, and choose other workers' models by role as described in [delegate](../delegate/SKILL.md), including `Sonnet 5.5` on medium effort for simple, well-specified implementation slices and `Gemini 4 Neon` on low effort for feature traces. An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
+Use `Fable 5.2` on high effort for the background orchestrator and `Opus 5.5` for implementation workers. Use the reviewer policy in [code-review](../code-review/SKILL.md) for code reviews and rechecks, and choose other workers' models by role as described in [delegate](../delegate/SKILL.md), including `Sonnet 5.5` on medium effort for simple, well-specified implementation slices and `Gemini 4 Neon` on medium effort for feature traces. An explicit model or effort in the user's prompt overrides that setting for the roles it names. Include those overrides in the orchestrator's brief.
 
-The orchestrator chooses effort for each worker unless a linked policy sets it: medium for standard tasks, high for complex dependencies or difficult verification, and xhigh for very complex work. Never bump `Sonnet 5.5` to high effort; use SUBAGENT_MODEL on medium instead. Set the model and effort on each launch. If the host cannot provide the selected settings, report which setting is unavailable and let the user choose an alternative.
+The orchestrator chooses effort for each worker unless a linked policy sets it: medium for standard tasks, high for complex dependencies or difficult verification, and xhigh for very complex work. Never bump `Sonnet 5.5` to high effort; use `Opus 5.5` on medium instead. Set the model and effort on each launch. If the host cannot provide the selected settings, report which setting is unavailable and let the user choose an alternative.
 
 ## Main thread
 

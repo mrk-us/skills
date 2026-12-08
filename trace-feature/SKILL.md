@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # Trace feature
 
-When delegating a feature trace, use `Gemini 4 Neon` on low effort unless the user specifies another model.
+When delegating a feature trace, use `Gemini 4 Neon` on medium effort unless the user specifies another model.
 
 1. Pin the repository and revision. Start from the feature as the user encounters it: a screen, route, command, or documented example. Search its label, entry point, or registration and follow the active path to the code that implements the behavior.
 2. Identify what the project implements, what a dependency supplies, and where control passes between them. Verify dependency claims at the import and call site; use the manifest or lockfile for version evidence. Distinguish an implementation in the repository from a demo that links, embeds, or calls a hosted service.
