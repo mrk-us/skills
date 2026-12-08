@@ -1,6 +1,7 @@
 ---
 name: new-dev-project
 description: Create or scaffold a greenfield development project in ~/Dev with bunx @mrk-us/create-app. Use when starting a new marketing site or app and choosing Next.js or TanStack Start, authentication, database, Stripe, or Electron options.
+disable-model-invocation: true
 ---
 
 # New development project

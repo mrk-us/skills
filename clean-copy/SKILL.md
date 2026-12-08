@@ -1,11 +1,11 @@
 ---
 name: clean-copy
-description: Cut or tighten interface text that does not earn its place. Use when writing UI copy, deciding which labels, hints, or messages to cut, or when the user says "clean copy" or "cleanup copy"; use microcopy to draft new wording.
+description: Cut or tighten interface text that does not earn its place. Use when writing UI copy, deciding which labels, hints, or messages to cut, or when the user says "clean copy" or "cleanup copy".
 ---
 
 # Clean copy
 
-Cut interface text that does not earn its place on screen. Ask **should this exist** before editing wording for tone. [Microcopy](../microcopy/SKILL.md) owns drafting, state coverage, voice, and ethics.
+Cut interface text that does not earn its place on screen. Ask **should this exist** before editing wording for tone.
 
 ## Inspect copy in context
 
@@ -59,7 +59,7 @@ Cut whole clauses rather than polishing filler words. If nothing load-bearing re
 
 Preserve product terminology, accessibility labels, and required legal or safety notices. Also preserve copy the user genuinely cannot act without:
 
-- State copy that microcopy's [state model](../microcopy/references/friction-and-systems.md#cover-the-state-model) requires, such as a destructive consequence ("Anything not yet synced is lost.") or an empty state's next action ("No projects yet. Create one and it will appear here."). Cut instructions telling the user when they are allowed to click.
+- State copy the user needs to act safely, such as a destructive consequence ("Anything not yet synced is lost.") or an empty state's next action ("No projects yet. Create one and it will appear here."). Cut instructions telling the user when they are allowed to click.
 - A compatibility or scope fact the UI does not otherwise show ("Works with keys issued after March; older keys need rotating first.").
 - Units, scale, or format on a bare value, such as "30 seconds".
 
