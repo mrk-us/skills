@@ -58,6 +58,6 @@ Run checks appropriate to the changed behavior and complete the repository's req
 
 Fix failures caused by the change and rerun affected checks. If completion is blocked by unrelated work or unavailable services, explain the blocker and what remains unverified.
 
-For multi-file or substantial changes, run [unslop](../unslop/SKILL.md) before handing back.
+For multi-file or substantial changes, read and follow [unslop](../unslop/SKILL.md) before handing back.
 
 Summarize the changed behavior, checks run, and remaining gaps. When committing is part of the authorized task, follow [commit](../commit/SKILL.md). For a requested PR, follow [file-pr](../file-pr/SKILL.md). Use [wrap-up](../wrap-up/SKILL.md) for requested task cleanup or local synchronization.

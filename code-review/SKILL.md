@@ -26,7 +26,7 @@ For a follow-up round or recheck, pin both the original base and the repair delt
 
 Enumerate every scoped file and logical change, including named files with no diff. Trace affected callers, consumers, sibling paths, tests, configuration, and data contracts, including unchanged code. Inspect relevant neighboring code and follow inputs, state, side effects, and failure paths across those boundaries. Compare what one component guarantees with what the next component assumes, and check sibling, legacy, resume, retry, and error paths for equivalence rather than mere presence. Apply repository standards over general preferences.
 
-Use the deeper [blast-radius procedure](../blast-radius/SKILL.md) for a requested full audit or a material assumption that crosses a boundary, such as persisted data compatibility, release coordination, or a change in who may call an operation. Follow any affected path beyond the diff while keeping findings within the selected scope.
+Read and follow the deeper [blast-radius procedure](../blast-radius/SKILL.md) for a requested full audit or a material assumption that crosses a boundary, such as persisted data compatibility, release coordination, or a change in who may call an operation. Follow any affected path beyond the diff while keeping findings within the selected scope.
 
 ## Stage 3: Investigate defects
 

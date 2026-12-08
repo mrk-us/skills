@@ -2,7 +2,7 @@
 
 Use this mode for whole-repository audits or explicit requests for a deep audit or a high-recall security and correctness sweep. Use the standard single-pass workflow in [SKILL.md](../SKILL.md) for PRs of any size, commit ranges, and targeted file reviews.
 
-Use at most four workers for the whole audit: up to three for discovery and one for revalidation. A longer run is the expected cost.
+Run at most three discovery workers in parallel, give each worker at most three to four batches of 5 to 8 files, and start a fresh worker for remaining batches so context does not swell across a large repository. Use one worker for revalidation. A longer run is the expected cost.
 
 Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs.
 
@@ -21,7 +21,7 @@ Complete the manifest and threat brief before discovery begins.
 Do not ask one agent to skim the entire manifest in a single context window.
 
 1. **Partition into small batches.** Group the manifest by subsystem into batches of roughly 5 to 8 related files so every line and nearby caller gets careful inspection.
-2. **Assign batches to at most three read-only workers.** Split the batches across the workers by subsystem. Give every worker the shared threat brief, its batches, and the defect categories from [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
+2. **Assign batches to bounded read-only workers.** Split the batches across discovery workers by subsystem, running at most three workers in parallel and assigning at most three to four batches per worker. Start a fresh worker for remaining subsystems instead of growing one worker's context indefinitely. Give every worker the shared threat brief, its batches, and the defect categories from [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
 3. **Optimize discovery for recall with evidence.** Require each candidate finding to include the exact `file:line` range, trigger, affected execution path, and concrete impact. Require each worker to return a coverage row for every file in its batches (`issue found`, `checked`, `not applicable`, or `unverified`).
 4. **Run a second-lens or second-model pass only on request.** When the user asks for one, reuse the same workers with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. Merge candidates additively without discarding earlier passes.
 

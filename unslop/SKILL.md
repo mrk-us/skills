@@ -12,7 +12,7 @@ A cleanup request authorizes behavior-preserving edits within the selected scope
 
 ## Establish scope
 
-Clean up only the requested files, current PR diff, or attributable thread changes. Preserve unrelated work and exclude unrelated uncommitted changes from PR or commit cleanup. Inspect relevant callers, consumers, and tests before renaming or changing types, and keep public names and serialized contracts intact. Use [blast-radius](../blast-radius/SKILL.md) if a cleanup could affect callers beyond the edited files.
+Clean up only the requested files, current PR diff, or attributable thread changes. Preserve unrelated work and exclude unrelated uncommitted changes from PR or commit cleanup. Inspect relevant callers, consumers, and tests before renaming or changing types, and keep public names and serialized contracts intact. Read and follow [blast-radius](../blast-radius/SKILL.md) if a cleanup could affect callers beyond the edited files.
 
 ## Remove slop
 

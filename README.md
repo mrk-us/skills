@@ -34,7 +34,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [own-this](own-this/SKILL.md) | Finish a task end to end in one agent, deciding routine questions and reviewing the result. Say "own this and delegate" to allow workers, or "orchestrate and own this" to assign ownership to the background orchestrator. |
 | [park-that](park-that/SKILL.md) | Defer a specific line of work with a clear continuation reminder while preserving the active task. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
-| [trace-feature](trace-feature/SKILL.md) | Explicitly invoke to trace one feature to its implementation and identify reusable pieces with source evidence. |
+| [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |
 | [unslop](unslop/SKILL.md) | Remove AI-generated slop from comments, UI copy, naming, types, errors, logging, and tests when explicitly invoked or called from implement. |
 | [wrap-up](wrap-up/SKILL.md) | Clean up task worktrees, branches, and local servers, and synchronize the local checkout. |
 | [write-better](write-better/SKILL.md) | Draft or revise prose in a grounded narrative nonfiction style when explicitly invoked. |
