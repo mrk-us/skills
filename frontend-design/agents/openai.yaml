@@ -1,0 +1,6 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Design and build tailored, polished web interfaces"
+  default_prompt: "Use $frontend-design to design and build this web interface."
+policy:
+  allow_implicit_invocation: true

@@ -26,6 +26,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [file-pr](file-pr/SKILL.md) | Create or update concise pull requests that explain the problem, resulting behavior, and validation. |
 | [file-structure](file-structure/SKILL.md) | Organize TypeScript projects around features and actual ownership, keeping local logic nearby and sharing only where justified. |
 | [find-problems](find-problems/SKILL.md) | Explicitly invoke to find repeated work and recurring problems in local and exported AI chats, then pitch distinct products with evidence and a first test. |
+| [frontend-design](frontend-design/SKILL.md) | Design and build polished websites and web apps tailored to the brief, covering layout, color, typography, custom imagery, and motion. |
 | [implement](implement/SKILL.md) | Complete features, bug fixes, refactors, and maintenance changes through relevant verification. |
 | [laws-of-ux](laws-of-ux/SKILL.md) | Apply Laws of UX and behavioral psychology when designing, building, or reviewing interface flows and choices. |
 | [microcopy](microcopy/SKILL.md) | Draft or revise interface wording and tone for buttons, errors, empty states, and every other state. |
