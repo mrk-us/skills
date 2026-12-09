@@ -26,11 +26,11 @@ Keep the main role and each assignment's brief, task ID, child thread reference,
 
 ## Orchestrator
 
-1. Use [delegate](../delegate/SKILL.md) to launch workers for the brief. Run independent assignments concurrently within host limits.
+1. Read and follow [delegate](../delegate/SKILL.md) before launching workers so each role gets the right model tier instead of defaulting every worker to `Opus 5.5`. Keep each worker's brief bounded to one concrete deliverable, splitting diagnosis or measurement from fixes so workers do not grind at max context, and tell workers to stop and report if a benchmark or build hangs. Run independent assignments concurrently within host limits.
 2. Keep a short checkpoint in your thread when a worker starts or returns, a decision changes, or a check passes or fails. Record the worker reference, current state, result location, and next dependency. This lets the main thread answer a status request without receiving every worker message.
 3. Collect worker results through the host's completion mechanism. Retain ownership across turn boundaries. Apply the latest user decisions to active assignments. Resolve routine issues locally. Contact the main thread early only when progress needs a user decision or authorization, or when the user requested an update.
 4. Integrate the work in the designated checkout and run the brief's acceptance checks on the combined result. Assign independent review when the brief calls for it, using one reviewer per round as in [debug-loop](../debug-loop/SKILL.md). For code review, require the reviewer to invoke [code-review](../code-review/SKILL.md). If every confirmed code-review finding is Low, fix them directly and verify without running a debug loop, even if a debug loop was requested up front. Cap review and feedback at three rounds across the assignment, counting the first assessment as round one. Give reviewers the remaining budget. Carry the count across workers, resumed turns, and `own-this` feedback. Resolve confirmed issues and recheck the affected outcome within that budget. Stop early when the criteria pass. At the limit, report any unresolved findings.
-5. Once all assignments are accounted for, return one report with the deliverable, checks, and unresolved items.
+5. Once all assignments are accounted for, return one report with the deliverable, checks, and unresolved items. When running unattended, finish the deliverables in the user's brief instead of inventing new follow-on waves; list suggested follow-ups in the report and stop unless the user explicitly asked for continuous iteration.
 
 ## Host limits
 
