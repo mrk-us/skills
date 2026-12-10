@@ -33,6 +33,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [park-that](park-that/SKILL.md) | Defer a specific line of work into a tracked markdown file in `plans/parked/` while preserving the active task, and list parked items when asked. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
 | [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |
+| [typescript-best-practices](typescript-best-practices/SKILL.md) | Apply TypeScript best practices when reading or editing .ts or .tsx files. |
 | [unslop](unslop/SKILL.md) | Remove AI-generated slop from comments, UI copy, naming, types, errors, logging, and tests when explicitly invoked or called from implement. |
 | [wrap-up](wrap-up/SKILL.md) | Clean up task worktrees, branches, and local servers, and synchronize the local checkout. |
 | [write-better](write-better/SKILL.md) | Draft or revise prose in a grounded narrative nonfiction style when explicitly invoked. |
