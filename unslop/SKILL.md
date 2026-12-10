@@ -20,9 +20,9 @@ Assess Comments, UI copy, Naming, Types, Errors and logging, and Tests in that o
 
 ### Comments
 
-Keep or simplify comments that explain non-obvious whys: external API or platform quirks, business rules, invariants, security or privacy constraints, performance trade-offs, compatibility requirements, concrete limitations, actionable TODOs, or `SAFETY:` justifications.
+Apply the comment bar in [implement](../implement/SKILL.md#check-the-diff): no comments by default, and a comment stays only when it states something essential that the code cannot express. Delete every comment in scope that fails that bar, including ones that excuse a shortcut, justify the change, narrate the code, reference the coding conversation, or set rules for future edits.
 
-Remove or rewrite comments that reference the prompt or coding conversation ("as requested", "we decided", "per your instructions"), narrate obvious syntax or control flow, restate identifiers, describe diffs against earlier versions, contain speculative TODOs, or instruct a future AI. When an AI-shaped comment carries useful domain information, rewrite it rather than deleting it.
+When a comment that fails the bar carries an essential fact, rewrite it to state only that fact.
 
 **BAD**
 
