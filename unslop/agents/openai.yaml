@@ -1,6 +1,0 @@
-interface:
-  display_name: "Unslop"
-  short_description: "Remove AI slop from comments, UI copy, names, types, errors, and tests"
-  default_prompt: "Use $unslop to remove AI-generated slop from comments, UI copy, naming, types, user-facing errors, logging, and tests while preserving required behavior."
-policy:
-  allow_implicit_invocation: false

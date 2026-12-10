@@ -27,7 +27,7 @@ For two independently reusable component examples:
 
 Before extracting, identify the current consumers, the responsibility they share, and whether they should change together. A second call site is evidence of reuse, not an automatic instruction to share. Similar syntax, generic naming, and "might be useful later" are insufficient. A deliberate API, policy, or dependency boundary can justify a single-consumer abstraction when it solves a present problem.
 
-A *contract* is the exception: a constant, type, schema, error code, protocol path, header or limit that two places must agree on has one owner from its second consumer onward. Before defining one, search the repository for its name and its value, and import the owner you find. When a consumer can't import the owner, such as another package, a Worker or the app, move the definition to the lowest package every consumer can import and import it from there on both sides.
+A _contract_ is the exception: a constant, type, schema, error code, protocol path, header or limit that two places must agree on has one owner from its second consumer onward. Before defining one, search the repository for its name and its value, and import the owner you find. When a consumer can't import the owner, such as another package, a Worker or the app, move the definition to the lowest package every consumer can import and import it from there on both sides.
 
 | Actual responsibility                                           | Default location                                           |
 | --------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -70,7 +70,7 @@ Limit the change to the area in scope, even when the rest of the repository foll
 3. Preserve behavior, public interfaces, supplied values, and manual edits. Keep a file move recognizable in the diff; avoid unrelated formatting or refactoring.
 4. Remove only directories made empty by this change.
 
-## Verify and hand off
+## Verify
 
 Check for missed references and use the relevant type, build, or behavior check. Do not add tests that only assert file locations.
 

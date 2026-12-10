@@ -1,59 +1,110 @@
 ---
 name: implement
 description: >-
-  Implement features, bug fixes, refactors, and maintenance changes to code,
-  tests, dependencies, or configuration. Exclude review-only, planning-only,
+  Use when implementing features, bug fixes, refactors, tests, and changes to code. Exclude from review-only, planning-only,
   and explanation requests.
 ---
 
 # Implement
 
-Complete the requested code change through implementation, relevant verification, and corrections within scope. Use the user's requested outcome and accepted decisions to establish what must work before handing it back.
+Complete the requested code change through implementation. Use the user's requested outcome and accepted decisions to establish what must work before handing back.
 
 ## Working context
 
-For a new task without an assigned worktree, create a separate worktree and branch. Use the base the user named, or the local revision containing work this task depends on. For independent work, fetch the intended remote and resolve its default branch. For a local-only repository, use its local default branch. Verify the chosen revision before creating the worktree. Name the branch `<type>/<short-kebab-description>`, for example `feat/sidebar-preview` or `fix/invoice-total`. Choose an unused branch name and a worktree path outside the current checkout. Work from that directory and verify its branch before editing. Preserve existing changes. Reuse the existing worktree and branch when continuing the same task or when the host has already assigned them to this task.
+For a new task without an assigned worktree, create a separate worktree and branch. Name the worktree/branch `<type>/<short-kebab-description>`, for example `feat/sidebar-preview` or `fix/invoice-total`. Reuse the existing worktree and branch when continuing or taking over the same task.
 
-Use a conventional branch type matching the main purpose: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `style`, `chore`, or `revert`. See [commit](../commit/SKILL.md) for type meanings.
+Use a conventional type matching the main purpose: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `style`, `chore`, or `revert`.
 
-## Approach
+## Philosophy
 
-Use [file-structure](../file-structure/SKILL.md) only when working in a TypeScript project and the change requires deciding where a file or helper belongs, including when creating, moving, or extracting one. Apply its ownership guidance within the requested scope and existing repository conventions.
+### Subtract before you add.
 
-In web or app projects, use [choose-library](../choose-library/SKILL.md) before adding packages or building handmade UI or frontend utilities that a preferred library already covers.
+When evolving a system, remove complexity first, then build, in the code this change touches. Default to subtraction. Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
 
-Apply the distinctions relevant to the change; a task can span several kinds of work.
+- Sequence removal before construction.
+- Cut before you polish (get to the minimum before investing in quality).
+- Design for observed usage, not speculative edge cases.
+- No speculative validators, parsers, or guards beyond what the spec demands.
 
-- **Features**: deliver the requested behavior across the affected flow, including relevant failure states.
-- **Bug fixes**: establish the cause and verify the failing case is resolved. Add a regression test when it provides a useful, repeatable safeguard.
-- **Refactors**: preserve required behavior and public contracts while simplifying the affected code.
-- **Maintenance**: address the concrete dependency, configuration, tooling, or cleanup need within the requested scope.
+### Make the smallest change.
 
-Read specialized guidance when the changed behavior needs it. Keep broader audits and independent reviews conditional on the request, repository requirements, or a concrete concern.
+Bias toward deletion and the smallest change that solves the problem. Fewer lines beat tidy boilerplate. Make each decision in one place and pass the result along, instead of repeating the choice wherever it is needed. Each new abstraction, layer, dependency, and fallback must earn its place.
 
-## Check the diff
+- Consolidate decision. Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
+- Minimize the diff. Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
 
-Before handing back, read the final diff against these bars:
+## Type system
 
-- The change is the simplest one that fits the existing design, and each new abstraction, dependency, fallback, and test earns its place.
-- New code carries no comments by default. A comment stays only when it states something essential that the code cannot express. Remove comments that excuse a shortcut, justify the change, or set rules for future edits, because later agents read them as conventions to follow.
-- Files and helpers have clear owners, with extraction justified by a present responsibility or boundary.
+Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
+
+- Brand semantic primitives. If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
+- External data is untyped until parsed. JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
+- Derive types from authoritative schemas. When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
+
+## Boundaries
+
+Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.
+
+Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.
+
+## Comments
+
+New code carries no comments by default. A comment should be added only when it states something essential that the code cannot express. No comment should excuse a shortcut, justify the change, or set rules for future edits, because later agents read them as conventions to follow.
+
+## Errors
+
+- User-facing errors should be clear, literal, and actionable. No redundant `try` blocks, catch-and-rethrow without added context, defensive branches without evidence, and duplicate log-and-rethrow patterns.
+- Apply these TypeScript conventions after checking consumers that compare or serialize thrown values:
+  - Throw `Error` objects rather than strings.
+  - Handle UI failures with user-facing messaging.
+  - Log only when actionable.
+  - Use `console.error` for investigative failures.
+  - Use `console.warn` for recoverable notable issues.
+  - Use `console.log` only for debugging and never in committed code.
+- Preserve intentional boundary translation, cleanup/finally behavior, retry policy, and security-sensitive redaction.
+
+## Debugging
+
+Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+
+- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
+- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
+- Fix the pattern, not the instance. Find every place with the same fault.
+- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
+
+## Tests
+
+Test behavior, not implementation: what users of the code can observe through its interface. A test must fail when the behavior breaks and pass when only the internals change.
+
+- Skip tests for anything the type checker or a lint rule can decide.
+- Add one test per new rule, where the rule is decided. A bug fix lands with a test that fails on the broken behavior.
+- Prefer integration and end-to-end tests over unit tests. Name what each test fakes, and avoid a suite where every test fakes the same side.
+- Use a property-based test for a rule that holds across many values, a model-based test for histories such as undo or sessions, and a differential test when two implementations must agree.
+- Keep golden files for formats another system reads. Do not snapshot general output.
+- Derive the expected value from the requirement, never from the code under test.
+- Mock only outside systems. Assert the error type callers branch on, not the message.
+- Control time with fake timers. Never sleep, poll, or assert on wall-clock time.
+
+## Failure modes
 
 Check these common failure modes where they apply:
 
-- **Lifecycle and cleanup:** if the change adds or modifies timers, listeners, persistence, subprocesses, or async work, establish the right order for invalidation, flush, and detach, and handle partial initialization safely.
-- **Reference parity:** when adapting supplied code or a design reference, preserve layout, styling, and interactive behavior except for requested changes, restrict variant edits to the named variant or state, and verify exact parity when requested.
-- **Single source of truth and sibling paths:** check whether another window, entry point, resume flow, or helper touches the same state, and keep ownership and error handling consistent.
-- **Boundaries and release contracts:** check empty inputs and collections, pre-sort query limits, legacy persisted data, mixed-version rollout overlap, env precedence, and packaged files or versions when shipping a CLI or library.
-- **Error preservation and secret scoping:** keep underlying error causes intact instead of collapsing them into a misleading state, and pass credentials only to the exact subprocess that needs them.
-- **Repair discipline:** when fixing a review finding, fix the root invariant and its sibling cases rather than only the cited example, and exercise the new error or cleanup path introduced by the fix.
+- Lifecycle and cleanup: if the change adds or modifies timers, listeners, persistence, subprocesses, or async work, establish the right order for invalidation, flush, and detach, and handle partial initialization safely.
+- Single source of truth and sibling paths: check whether another window, entry point, resume flow, or helper touches the same state, and keep ownership and error handling consistent.
+- Edge inputs and release contracts: check empty inputs and collections, pre-sort query limits, legacy persisted data, mixed-version rollout overlap, env precedence, and packaged files or versions when shipping a CLI or library.
+- Secret scoping: Pass credentials only to the exact subprocess that needs them.
 
-## Verification and completion
+## Verification
 
-Run checks appropriate to the changed behavior and complete the repository's required checks. Once they pass, repeat or broaden verification only when new changes, failures, or unresolved concerns justify it.
+Verify task diffs against `Philosophy`.
 
-Fix failures caused by the change and rerun affected checks. If completion is blocked by unrelated work or unavailable services, explain the blocker and what remains unverified.
+## Skills
 
-For multi-file or substantial changes, read and follow [unslop](../unslop/SKILL.md) before handing back.
+- Use [frontend-design](../frontend-design/SKILL.md) before building UI, deciding layouts, color, typography, imagery, and motion.
+- Use [clean-copy](../clean-copy/SKILL.md) before writing labels, titles, user-facing errors, and other UI prose.
 
-Summarize the changed behavior, checks run, and remaining gaps. When committing is part of the authorized task, follow [commit](../commit/SKILL.md). For a requested PR, follow [file-pr](../file-pr/SKILL.md). Use [wrap-up](../wrap-up/SKILL.md) for requested task cleanup or local synchronization.
+For typescript projects only:
+
+- Use [typescript-best-practices](../typescript-best-practices/SKILL.md) before reading, writing, or editing `.ts` or `.tsx` files.
+- Use [choose-library](../choose-library/SKILL.md) before adding frameworks/libraries/dependencies.
+- Use [file-structure](../file-structure/SKILL.md) before deciding where a file, utility, or helper belongs.

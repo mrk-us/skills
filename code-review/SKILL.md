@@ -88,7 +88,7 @@ Trace failures from their origin through callers, cleanup, retries, logging, and
 - misleading user messages, incorrect status codes, missing recovery feedback, or errors that leave the UI stuck;
 - duplicate reporting with a concrete operational consequence, or sensitive details exposed to users or logs.
 
-Logging hygiene and `Error` object conventions belong to [unslop](../unslop/SKILL.md); report concrete diagnostic failures, misleading feedback, or sensitive-data exposure here.
+Report concrete diagnostic failures, misleading feedback, or sensitive-data exposure.
 
 Judge technical diagnostics separately from public messages. A generic public error can be intentional when protected diagnostics retain useful context. Preserve security-sensitive redaction, boundary translation, cleanup/finally behavior, and intentional retry policy.
 
@@ -96,7 +96,7 @@ Judge technical diagnostics separately from public messages. A generic public er
 
 Check whether the relevant tests exercise the affected behavior and failure paths. Inspect mocks, fixtures, assertions, and asynchronous completion for ways a test can pass while the behavior is broken. Compare changed expectations with requirements so a rewritten assertion does not hide a regression.
 
-A missing test alone is not proof of a bug. Use existing tests and focused reproductions where they help establish the failure. Test-structure cleanup belongs to unslop unless the test defect demonstrably defeats a required safeguard.
+A missing test alone is not proof of a bug. Use existing tests and focused reproductions where they help establish the failure. Report a test-structure defect when it demonstrably defeats a required safeguard.
 
 ## Stage 4: Validate findings and assign severity
 
