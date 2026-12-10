@@ -33,13 +33,15 @@ Bias toward deletion and the smallest change that solves the problem. Fewer line
 - Consolidate decision. Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
 - Minimize the diff. Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
 
-## Type system
+## Types
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
 - Brand semantic primitives. If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
 - External data is untyped until parsed. JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
 - Derive types from authoritative schemas. When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
+
+Read [typescript-best-practices.md](references/typescript-best-practices.md) before reading or editing a `.ts` or `.tsx` file.
 
 ## Boundaries
 
@@ -85,14 +87,18 @@ Test behavior, not implementation: what users of the code can observe through it
 - Mock only outside systems. Assert the error type callers branch on, not the message.
 - Control time with fake timers. Never sleep, poll, or assert on wall-clock time.
 
-## Failure modes
+## Common failures
 
-Check these common failure modes where they apply:
+Check these where they apply:
 
 - Lifecycle and cleanup: if the change adds or modifies timers, listeners, persistence, subprocesses, or async work, establish the right order for invalidation, flush, and detach, and handle partial initialization safely.
+- In-flight work and concurrency: stale responses, overlapping operations, cancellation, resume after interruption, check-then-act races, and side effects that run more than once or recreate deleted state.
 - Single source of truth and sibling paths: check whether another window, entry point, resume flow, or helper touches the same state, and keep ownership and error handling consistent.
 - Edge inputs and release contracts: check empty inputs and collections, pre-sort query limits, legacy persisted data, mixed-version rollout overlap, env precedence, and packaged files or versions when shipping a CLI or library.
-- Secret scoping: Pass credentials only to the exact subprocess that needs them.
+
+## Security
+
+Read [security.md](references/security.md) before a change that touches authentication, permissions, user input, secrets, webhooks, sessions, caches, redirects, or paid or expensive operations. Pass credentials only to the exact subprocess that needs them.
 
 ## Verification
 
@@ -105,6 +111,5 @@ Verify task diffs against `Philosophy`.
 
 For typescript projects only:
 
-- Use [typescript-best-practices](../typescript-best-practices/SKILL.md) before reading, writing, or editing `.ts` or `.tsx` files.
 - Use [choose-library](../choose-library/SKILL.md) before adding frameworks/libraries/dependencies.
 - Use [file-structure](../file-structure/SKILL.md) before deciding where a file, utility, or helper belongs.

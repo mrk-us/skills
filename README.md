@@ -16,7 +16,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [blast-radius](blast-radius/SKILL.md) | Trace what a change could break beyond the diff and verify the key safety assumption by running real code. |
 | [choose-library](choose-library/SKILL.md) | Choose preferred libraries for web and app development, including UI, state, data fetching, animation, and AI. |
 | [clean-copy](clean-copy/SKILL.md) | Cut redundant labels, unnecessary hints, and fixed-bug warnings when writing or reviewing interface copy. |
-| [code-review](code-review/SKILL.md) | Review code, PRs, or whole repositories for actionable bugs, regressions, security issues, type-safety defects, and error-handling failures, with a deep audit mode for whole-repository or requested audits. Report all substantiated findings without editing. |
+| [code-review](code-review/SKILL.md) | Review code, PRs, or whole repositories for bugs, regressions, and security issues, and for code quality against the implement standard, with a deep audit mode for whole-repository or requested audits. Report all substantiated findings without editing. |
 | [commit](commit/SKILL.md) | Review, group, and commit local Git changes with clear messages and relevant checks. |
 | [debug-loop](debug-loop/SKILL.md) | Fix confirmed bugs and have an independent reviewer recheck the changes in a bounded loop. |
 | [delegate](delegate/SKILL.md) | Say "delegate this" to send a task to a worker and get the result in the current conversation. |
@@ -33,6 +33,5 @@ bunx skills add https://github.com/mrk-us/skills
 | [park-that](park-that/SKILL.md) | Defer a specific line of work into a tracked markdown file in `plans/parked/` while preserving the active task, and list parked items when asked. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
 | [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |
-| [typescript-best-practices](typescript-best-practices/SKILL.md) | Apply TypeScript best practices when reading or editing .ts or .tsx files. |
 | [wrap-up](wrap-up/SKILL.md) | Clean up task worktrees, branches, and local servers, and synchronize the local checkout. |
 | [write-better](write-better/SKILL.md) | Draft or revise prose in a grounded narrative nonfiction style when explicitly invoked. |

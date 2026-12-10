@@ -1,6 +1,0 @@
-interface:
-  display_name: "Typescript best practices"
-  short_description: "Follow best practices for .ts or .tsx files."
-  default_prompt: "Use $typescript-best-practices when reading or editing any .ts or .tsx file."
-policy:
-  allow_implicit_invocation: true
