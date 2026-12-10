@@ -108,7 +108,7 @@ Report in two sections, Bugs then Code quality, omitting an empty one. Under Bug
 | B-01 | High | `top-bar.tsx:128`, `files.ts:145` | Closing a tab can discard typed text |
 ```
 
-Under Code quality, list each finding once, naming the rule it breaks, with a diff showing proposed fix:
+Under Code quality, list each finding once, naming the rule it breaks, with a diff showing proposed fix. No need to include before/after text:
 
 ```text
 1. Q-01 | Comment | `order-sync.ts:42`
