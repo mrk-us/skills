@@ -63,6 +63,7 @@ New code carries no comments by default. A comment should be added only when it 
   - Use `console.error` for investigative failures.
   - Use `console.warn` for recoverable notable issues.
   - Use `console.log` only for debugging and never in committed code.
+- Never swallow an error, report success after a failure, or drop the underlying cause. The caller observes every rejected promise and failed external response.
 - Preserve intentional boundary translation, cleanup/finally behavior, retry policy, and security-sensitive redaction.
 
 ## Debugging
