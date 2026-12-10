@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review code, a PR, or a whole repository and list all substantiated bugs in scope, with severity, evidence, and coverage. Includes a deep audit mode for whole-repository or requested audits. Read-only.
+description: Review code, a PR, or a whole repository. Use when user says 'review code' or 'code review'.
 ---
 
 # Code review
