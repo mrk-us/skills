@@ -2,7 +2,7 @@
 
 Use this mode for whole-repository audits or explicit requests for a deep audit or a high-recall security and correctness sweep. Use the standard single-pass workflow in [SKILL.md](../SKILL.md) for PRs of any size, commit ranges, and targeted file reviews.
 
-Run at most three discovery workers in parallel, give each worker at most three to four batches of 5 to 8 files, and start a fresh worker for remaining batches so context does not swell across a large repository. Use one worker for revalidation. Use the default reviewer model policy in [SKILL.md](../SKILL.md) for discovery and revalidation workers unless the user specifies another model. A longer run is the expected cost.
+Run at most three discovery workers in parallel. Size each worker's share so it reads every line of its files and their callers with context to spare. Start from three to four batches of 5 to 8 related files, and adjust for file size and the reviewer model's context window. Start a fresh worker for the remaining batches. Use one worker for revalidation. Use the default reviewer model policy in [SKILL.md](../SKILL.md) for discovery and revalidation workers unless the user specifies another model. A longer run is the expected cost.
 
 Deep audit mode separates surface mapping, small-batch discovery, adversarial revalidation, and root-cause clustering so model attention does not degrade across large scopes and single-pass filtering does not suppress real bugs.
 
@@ -20,8 +20,8 @@ Complete the manifest and threat brief before discovery begins.
 
 Do not ask one agent to skim the entire manifest in a single context window.
 
-1. **Partition into small batches.** Group the manifest by subsystem into batches of roughly 5 to 8 related files so every line and nearby caller gets careful inspection.
-2. **Assign batches to bounded read-only workers.** Split the batches across discovery workers by subsystem, running at most three workers in parallel and assigning at most three to four batches per worker. Start a fresh worker for remaining subsystems instead of growing one worker's context indefinitely. Give every worker the shared threat brief, its batches, and the defect categories from [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
+1. **Partition into small batches.** Group the manifest by subsystem into batches of related files, sized as above, so every line and nearby caller gets careful inspection.
+2. **Assign batches to bounded read-only workers.** Split the batches across discovery workers by subsystem, within the limits above. Give every worker the shared threat brief, its batches, and the defect categories from [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
 3. **Optimize discovery for recall with evidence.** Require each candidate finding to include the exact `file:line` range, trigger, affected execution path, and concrete impact. Require each worker to return a coverage row for every file in its batches (`issue found`, `checked`, `not applicable`, or `unverified`).
 4. **Run a second-lens or second-model pass only on request.** When the user asks for one, reuse the same workers with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. Merge candidates additively without discarding earlier passes.
 

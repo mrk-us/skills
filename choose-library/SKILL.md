@@ -30,4 +30,4 @@ Use these curated defaults when the user and repository have not already chosen 
 
 ## Integrate when requested
 
-When implementation is requested, use the repository's package manager and existing integration patterns. Ask before a library choice that materially changes the architecture. Proceed with established or easily reversible implementation details.
+When implementation is requested, use the repository's package manager and existing integration patterns. Proceed with established or easily reversible choices. Ask before a library choice that replaces the framework, router, data layer, or auth provider. When the task runs under [own-this](../own-this/SKILL.md) or unattended, make that choice yourself and report it with the alternative you rejected.

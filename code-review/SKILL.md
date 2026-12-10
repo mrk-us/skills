@@ -7,7 +7,9 @@ description: Review code, a PR, or a whole repository and list all substantiated
 
 Use this skill for a requested correctness review. Keep the reviewed files unchanged. When called from a repair workflow, return findings to the owner for disposition. A cleanup or change summary is a separate deliverable.
 
-Default reviewer model: `Gemini 4 Neon`, on high effort for round-one reviews and medium effort for rechecks, unless the user specifies another model. If the current thread wrote the code under review, delegate the review to a fresh independent reviewer with that policy instead of reviewing in the same thread. Deep-audit workers use the same policy unless overridden.
+Default reviewer model and effort: the code review row in the [model table](../delegate/references/model-tiers.md), unless the user specifies another model. If the current thread wrote the code under review, delegate the review to a fresh independent reviewer with that policy instead of reviewing in the same thread. Deep-audit workers use the same policy unless overridden.
+
+Review once per task, on the final combined change. The reviewing agent is the one that owns the whole task: the agent the user asked, or the owner or orchestrator that launched the workers. A worker handed one part of a task returns its result unreviewed, unless review is its assignment.
 
 For whole-repository audits or explicit deep-audit requests, follow [deep-audit.md](references/deep-audit.md) using the defect categories, severity rubric, and output format below. Otherwise, review in a single pass at any size: work through the stages below yourself in order, inspect the selected snapshot, and report every substantiated in-scope bug. For a large scope, take it in subsystem batches within the same pass.
 

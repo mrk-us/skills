@@ -31,17 +31,13 @@ Apply the distinctions relevant to the change; a task can span several kinds of 
 
 Read specialized guidance when the changed behavior needs it. Keep broader audits and independent reviews conditional on the request, repository requirements, or a concrete concern.
 
-## Self-review
+## Check the diff
 
-Ask of every change:
+Before handing back, read the final diff against these bars:
 
-- Does this solve the actual problem and preserve required behavior?
-- Does this leave the codebase better off than when you found it?
-- Is this the simplest solution within the existing design?
-- Can this be achieved in less code?
-- Does each new abstraction, dependency, fallback, and test earn its place?
-- Do comments explain useful reasons or constraints, with redundant narration and references to the coding conversation removed?
-- Do files and helpers have clear owners and locations, with extraction justified by a present responsibility or useful boundary?
+- The change is the simplest one that fits the existing design, and each new abstraction, dependency, fallback, and test earns its place.
+- New code carries no comments by default. A comment stays only when it states something essential that the code cannot express. Remove comments that excuse a shortcut, justify the change, or set rules for future edits, because later agents read them as conventions to follow.
+- Files and helpers have clear owners, with extraction justified by a present responsibility or boundary.
 
 Check these common failure modes where they apply:
 
