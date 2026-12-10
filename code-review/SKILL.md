@@ -48,7 +48,7 @@ Review against the rules the author works to. They live in [implement](../implem
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Security and trust boundaries                                       | [security.md](../implement/references/security.md), on every review                           |
 | State, lifecycle, concurrency, compatibility, and release contracts | Common failures                                                                               |
-| Types                                                               | Types, plus [typescript.md](../implement/references/typescript.md) for `.ts` and `.tsx` files |
+| Types                                                               | Types, plus [typescript-best-practices.md](../implement/references/typescript-best-practices.md) for `.ts` and `.tsx` files |
 | Validation and trust inside the system                              | Boundaries                                                                                    |
 | Error handling and diagnostics                                      | Errors                                                                                        |
 | Tests                                                               | Tests                                                                                         |
