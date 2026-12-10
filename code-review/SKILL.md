@@ -113,11 +113,16 @@ Under Code quality, list each finding once, naming the rule it breaks, with a di
 ```text
 1. Q-01 | Comment | `order-sync.ts:42`
 
-```diff
-- // 1s in ms
-+
+```typescript
+// 1s in ms
+const transition = 1000;
+```
+```typescript
+const transition = 1000;
 ```
 ```
+
+If the issue is a comment, show the comment in context, with a portion of the relevant code, otherwise the block with the fix will be empty if it is removed.
 
 Request changes when any bug is confirmed. With code quality findings only, approve and hand them to the owner to fix without a recheck.
 
