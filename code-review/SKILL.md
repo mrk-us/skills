@@ -52,7 +52,8 @@ Review against the rules the author works to. They live in [implement](../implem
 | Validation and trust inside the system                              | Boundaries                                                                                    |
 | Error handling and diagnostics                                      | Errors                                                                                        |
 | Tests                                                               | Tests                                                                                         |
-| Scope, simplicity, and comments                                     | Philosophy and Comments                                                                       |
+| Scope and simplicity                                                | Philosophy                                                                                    |
+| Comments                                                            | Comments                                                                                      |
 
 ### Bugs
 
@@ -100,21 +101,22 @@ High versus Medium discriminator: does the demonstrated result fully defeat an e
 
 Open with one verdict sentence: Approve, Request changes, or Partial review, with counts by severity and the reviewed revision or working-tree state.
 
-Report in two sections, Bugs then Code quality, omitting an empty one. Under Bugs, list every confirmed bug once, highest severity first, using this flat, scannable format (no horizontal dividers or full code dumps):
+Report in two sections, Bugs then Code quality, omitting an empty one. Under Bugs, list every confirmed bug once, highest severity first, using a table:
 
 ```text
-1. B-01, High, Closing a tab can discard typed text
-   Where: top-bar.tsx:128, files.ts:145
-   Trigger and impact: Closing while editing detaches IndexedDB before text cleanup commits, so reopening shows an empty layer.
-   Fix: Flush pending edits before detaching persistence.
+| ID | Severity | Where | Bug |
+| B-01 | High | `top-bar.tsx:128`, `files.ts:145` | Closing a tab can discard typed text |
 ```
 
-Under Code quality, list each finding once with no severity, naming the rule it breaks:
+Under Code quality, list each finding once, naming the rule it breaks, with a diff showing proposed fix:
 
 ```text
-1. Q-01, Comments, order-sync.ts:42
-   The comment explains why the retry was added, which the code and commit already show.
-   Fix: Delete the comment.
+1. Q-01 | Comment | `order-sync.ts:42`
+
+```diff
+- // 1s in ms
++
+```
 ```
 
 Request changes when any bug is confirmed. With code quality findings only, approve and hand them to the owner to fix without a recheck.
