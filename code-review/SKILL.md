@@ -86,22 +86,22 @@ Run checks proportionate to scope and risk, complete required repository checks,
 
 For each candidate code quality finding, confirm the rule applies to this code and that none of its stated exceptions does. Discard preferences the standard does not state.
 
-Assign severity only to confirmed bugs, based on demonstrated impact and reachable conditions:
+Assign severity to the consequence you can demonstrate on the reviewed revision. Identify the real entry point, the conditions it takes to fail, and what the user or system loses after recovery. Include the time or work a workaround costs. A caller trace or focused test can establish reachability. Describe narrow conditions directly when their frequency is unknown. Discard unreachable and harmless cases.
 
-| Severity | Meaning                                                                                                                |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Critical | Broad compromise, catastrophic data loss, or failure of a critical system with no reasonable mitigation.               |
-| High     | Serious security exposure, data corruption, or failure of a core supported workflow.                                   |
-| Medium   | A supported case fails or a concrete type-safety, diagnostic, or recovery defect materially weakens the affected flow. |
-| Low      | A localized correctness or diagnostic defect with limited impact.                                                      |
+| Severity | How to judge it | Example |
+| --- | --- | --- |
+| Critical | Broad compromise, catastrophic data loss, or failure of a critical system with no reasonable mitigation. | A routine migration permanently deletes every customer's order history. |
+| High | A realistic trigger causes serious harm, corrupts important data, exposes protected information, or blocks a core workflow with no practical workaround. Even a rare trigger qualifies when the evidence shows that harm. | Retrying checkout after a timeout charges the customer twice. |
+| Medium | A supported case produces a materially wrong result, blocks a task for some users, or costs meaningful work to recover. | Retrying checkout empties the cart, forcing the customer to rebuild the order. |
+| Low | A real inconvenience that takes little effort to get past. | A receipt links to the order list. The buyer takes one extra click to reach the order. |
 
-High versus Medium discriminator: does the demonstrated result fully defeat an explicit control or core invariant with concrete damage, or only weaken it under narrower conditions? An unsafe-looking pattern or theoretical worst case alone does not justify severity.
+For example, if a test calls the payment helper twice but the supported retry path deduplicates the charge, discard the double-charge claim.
 
 ## Stage 5: Report findings and coverage
 
 Open with one verdict sentence: Approve, Request changes, or Partial review, with counts by severity and the reviewed revision or working-tree state.
 
-Report in two sections, Bugs then Code quality, omitting an empty one. Under Bugs, list every confirmed bug once, highest severity first, using a table:
+Report in two sections, Bugs then Code quality, omitting an empty one. Under Bugs, list every confirmed bug once, highest severity first. In each row, give the realistic trigger and consequence that justify its rating:
 
 ```text
 | ID | Severity | Where | Bug |
