@@ -18,7 +18,7 @@ bunx skills add https://github.com/mrk-us/skills
 | [clean-copy](clean-copy/SKILL.md) | Cut redundant labels, unnecessary hints, and fixed-bug warnings when writing or reviewing interface copy. |
 | [code-review](code-review/SKILL.md) | Review code, PRs, or whole repositories for bugs, regressions, and security issues, and for code quality against the implement standard, with a deep audit mode for whole-repository or requested audits. Report all substantiated findings without editing. |
 | [commit](commit/SKILL.md) | Review, group, and commit local Git changes with clear messages and relevant checks. |
-| [debug-loop](debug-loop/SKILL.md) | Fix confirmed bugs and have an independent reviewer recheck the changes in a bounded loop. |
+| [debug-loop](debug-loop/SKILL.md) | Fix confirmed bugs. Stop independent review rounds when no Medium or higher bugs remain. |
 | [delegate](delegate/SKILL.md) | Say "delegate this" to send a task to a worker and get the result in the current conversation. |
 | [distill](distill/SKILL.md) | Explicitly invoke to condense any referenced text or a new answer to what the reader needs. |
 | [file-pr](file-pr/SKILL.md) | Create or update concise pull requests that explain the problem, resulting behavior, and validation. |
