@@ -43,6 +43,15 @@ Make the compiler reject impossible states, mismatched primitives, and unhandled
 
 Read [typescript-best-practices.md](references/typescript-best-practices.md) before reading or editing a `.ts` or `.tsx` file.
 
+## State machines
+
+When a workflow has more than two phases, async handoffs, retries, or cancellation, model it as one explicit discriminated union instead of parallel booleans, counters, or paired maps and sets.
+
+- Put phase-specific data and side-effect handles, such as timers, `AbortController` instances, listeners, and undo handles, inside the variant that owns them, and clean them up when leaving that variant.
+- Handle every legal event for the current phase explicitly. When a callback, timer, or async step settles, verify the state or session token is still current before mutating state or starting follow-up work.
+- Route every sibling action in the same workflow through the same state or session guard, and delete unguarded helpers.
+- Prune terminal or transient markers once the phase that needed them settles, so closed sessions or dismissed items cannot leak or resurrect.
+
 ## Boundaries
 
 Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.

@@ -63,6 +63,16 @@ type DiffState =
   | { kind: "error"; error: string };
 ```
 
+For async lifecycles, put timers, abort controllers, and handles inside the variant that owns them, and clean them up when leaving that variant:
+
+```ts
+type RequestState<T> =
+  | { kind: "idle" }
+  | { kind: "pending"; controller: AbortController; timer: ReturnType<typeof setTimeout> }
+  | { kind: "ready"; value: T }
+  | { kind: "failed"; error: Error };
+```
+
 Pick one discriminant name (`kind`, `type`, `tag`) and stick to it.
 
 ## Constructive modeling
