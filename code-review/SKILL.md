@@ -47,13 +47,14 @@ Review against the rules the author works to. They live in [implement](../implem
 | Area                                                                | Read                                                                                          |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Security and trust boundaries                                       | [security.md](../implement/references/security.md), on every review                           |
-| State, lifecycle, concurrency, compatibility, and release contracts | Common failures                                                                               |
-| Types                                                               | Types, plus [typescript-best-practices.md](../implement/references/typescript-best-practices.md) for `.ts` and `.tsx` files |
-| Validation and trust inside the system                              | Boundaries                                                                                    |
-| Error handling and diagnostics                                      | Errors                                                                                        |
-| Tests                                                               | Tests                                                                                         |
-| Scope and simplicity                                                | Philosophy                                                                                    |
-| Comments                                                            | Comments                                                                                      |
+| State, lifecycle, concurrency, compatibility, and release contracts | [Common failures](../implement/SKILL.md#common-failures) |
+| Implicit state machines                                             | [State machines](../implement/SKILL.md#state-machines) |
+| Types                                                               | [Types](../implement/SKILL.md#types), plus [typescript-best-practices.md](../implement/references/typescript-best-practices.md) for `.ts` and `.tsx` files |
+| Validation and trust inside the system                              | [Boundaries](../implement/SKILL.md#boundaries) |
+| Error handling and diagnostics                                      | [Errors](../implement/SKILL.md#errors) |
+| Tests                                                               | [Tests](../implement/SKILL.md#tests) |
+| Scope and simplicity                                                | [Philosophy](../implement/SKILL.md#philosophy) |
+| Comments                                                            | [Comments](../implement/SKILL.md#comments) |
 
 ### Bugs
 
@@ -66,7 +67,7 @@ A bug is a concrete failure: a trigger, an affected path, and a wrong result. Ho
 
 ### Code quality
 
-A code quality finding is a place where the change breaks a rule in the standard without a demonstrated failure, such as a comment that justifies the change, a test pinned to internals, or a guard no boundary requires. Cite the rule and the line. Report only what the change introduced, only rules written in the standard, and nothing the repository's type checker or lint already enforces.
+A code quality finding is a place where the change breaks a rule in the standard without a demonstrated failure, such as a comment that justifies the change, an implicit state machine, a test pinned to internals, or a guard no boundary requires. Check every comment and every piece of mutable state the change adds. Cite the rule and the line. Report only what the change introduced or extended, only rules written in the standard, and nothing the repository's type checker or lint already enforces.
 
 ## Stage 4: Validate findings and assign severity
 

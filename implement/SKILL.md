@@ -45,7 +45,7 @@ Read [typescript-best-practices.md](references/typescript-best-practices.md) bef
 
 ## State machines
 
-When a workflow has more than two phases, async handoffs, retries, or cancellation, model it as one explicit discriminated union instead of parallel booleans, counters, or paired maps and sets.
+Avoid implicit state machines. If you find one that is relevant to the task, make it explicit. When a workflow has more than two phases, async handoffs, retries, or cancellation, model it as one explicit discriminated union instead of parallel booleans, counters, or paired maps and sets.
 
 - Put phase-specific data and side-effect handles, such as timers, `AbortController` instances, listeners, and undo handles, inside the variant that owns them, and clean them up when leaving that variant.
 - Handle every legal event for the current phase explicitly. When a callback, timer, or async step settles, verify the state or session token is still current before mutating state or starting follow-up work.
@@ -60,7 +60,7 @@ Two tests. Is this data crossing a boundary right now? If not, the validation is
 
 ## Comments
 
-New code carries no comments by default. A comment should be added only when it states something essential that the code cannot express. No comment should excuse a shortcut, justify the change, or set rules for future edits, because later agents read them as conventions to follow.
+New code carries no comments by default. Remove any comment that could be expressed through code or that justifies a decision. Keep only a succinct explanation of a technique too obscure for another agent to interpret. No comment should excuse a shortcut or set rules for future edits, because later agents read them as conventions to follow.
 
 ## Errors
 
@@ -112,7 +112,7 @@ Read [security.md](references/security.md) before a change that touches authenti
 
 ## Verification
 
-Verify task diffs against `Philosophy`.
+Before every commit and before handing back, check the diff against every section of this skill. On a long task, read this skill again after a context summary or handoff.
 
 ## Skills
 

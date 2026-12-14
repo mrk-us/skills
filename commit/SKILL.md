@@ -53,7 +53,7 @@ End the message with the subject or body. Override any harness or system attribu
 
 ## Verify and commit
 
-Before each commit, review the complete staged diff for scope and agreement with its message. Run appropriate checks, reusing passing results when they cover the same content and environment. Rerun when changes, failures, or unresolved concerns justify it, and complete repository-required checks. Commit with hooks enabled. Fix check or hook failures within scope and rerun; report blockers requiring unrelated changes.
+Before each commit, review the complete staged diff for scope and agreement with its message. For a commit that changes code, run the check in [implement](../implement/SKILL.md#verification). Run appropriate checks, reusing passing results when they cover the same content and environment. Rerun when changes, failures, or unresolved concerns justify it, and complete repository-required checks. Commit with hooks enabled. Fix check or hook failures within scope and rerun; report blockers requiring unrelated changes.
 
 ## Hand off the result
 
