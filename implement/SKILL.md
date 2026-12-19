@@ -47,10 +47,12 @@ Read [typescript-best-practices.md](references/typescript-best-practices.md) bef
 
 Avoid implicit state machines. If you find one that is relevant to the task, make it explicit. When a workflow has more than two phases, async handoffs, retries, or cancellation, model it as one explicit discriminated union instead of parallel booleans, counters, or paired maps and sets.
 
-- Put phase-specific data and side-effect handles, such as timers, `AbortController` instances, listeners, and undo handles, inside the variant that owns them, and clean them up when leaving that variant.
+- Do not leave a half-explicit union behind: if you introduce a discriminated union, move every related lifecycle boolean (`closed`, `released`, `loading`), nullable phase sentinel (`closeAt: number | null`, `failed: boolean | null`, `cancel: (() => void) | null`), paired map or set, and async drain handle into its variants rather than bolting them onto the side. When a follow-up edit adds a counter, flag, or handle next to an existing union, fold it into the state machine.
+- Put phase-specific data and side-effect handles, such as timers, `AbortController` instances, listeners, workers, and undo handles, inside the variant that owns them, and route phase changes through one transition helper that cleans them up when leaving that variant.
 - Handle every legal event for the current phase explicitly. When a callback, timer, or async step settles, verify the state or session token is still current before mutating state or starting follow-up work.
 - Route every sibling action in the same workflow through the same state or session guard, and delete unguarded helpers.
 - Prune terminal or transient markers once the phase that needed them settles, so closed sessions or dismissed items cannot leak or resurrect.
+- Before finishing, audit every `let`, mutable field, `Map`, `Set`, timer, promise handle, and `AbortController` in your diff to verify none encodes a hidden phase outside a union.
 
 ## Boundaries
 
@@ -60,7 +62,7 @@ Two tests. Is this data crossing a boundary right now? If not, the validation is
 
 ## Comments
 
-New code carries no comments by default. Remove any comment that could be expressed through code or that justifies a decision. Keep only a succinct explanation of a technique too obscure for another agent to interpret. No comment should excuse a shortcut or set rules for future edits, because later agents read them as conventions to follow.
+New code carries no comments by default, including JSDoc (`/** ... */`) on constants, types, interfaces, fields, and functions. Existing JSDoc style in the repository does not exempt new code. Remove any comment or JSDoc block that could be expressed through code, restates a name or type, or justifies a decision. Keep only a succinct explanation of a technique or external constraint too obscure for another agent to interpret. No comment should excuse a shortcut or set rules for future edits, because later agents read them as conventions to follow.
 
 ## Errors
 
@@ -90,6 +92,7 @@ Test behavior, not implementation: what users of the code can observe through it
 
 - Skip tests for anything the type checker or a lint rule can decide.
 - Add one test per new rule, where the rule is decided. A bug fix lands with a test that fails on the broken behavior.
+- When fixing a multi-actor race across awaits, write or update a TLA-ts model per [model-checking.md](../code-review/references/model-checking.md): require the fixed model to pass without weakening invariants, and confirm a deliberately broken variant fails.
 - Prefer integration and end-to-end tests over unit tests. Name what each test fakes, and avoid a suite where every test fakes the same side.
 - Use a property-based test for a rule that holds across many values, a model-based test for histories such as undo or sessions, and a differential test when two implementations must agree.
 - Keep golden files for formats another system reads. Do not snapshot general output.

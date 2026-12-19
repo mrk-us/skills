@@ -23,13 +23,13 @@ Do not ask one agent to skim the entire manifest in a single context window.
 1. **Partition into small batches.** Group the manifest by subsystem into batches of related files, sized as above, so every line and nearby caller gets careful inspection.
 2. **Assign batches to bounded read-only workers.** Split the batches across discovery workers by subsystem, within the limits above. Give every worker the shared threat brief, its batches, and the standard and proof rules from Stage 3 of [SKILL.md](../SKILL.md). Each worker takes its batches one at a time and records findings and coverage after each batch before starting the next.
 3. **Optimize discovery for recall with evidence.** Require each candidate finding to include the exact `file:line` range, trigger, affected execution path, and concrete impact. Require each worker to return a coverage row for every file in its batches (`issue found`, `checked`, `not applicable`, or `unverified`).
-4. **Run a second-lens or second-model pass only on request.** When the user asks for one, reuse the same workers with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. Merge candidates additively without discarding earlier passes.
+4. **Run a second-lens or second-model pass only on request.** When the user asks for one, reuse the same workers with a focused lens (such as security and trust boundaries, async lifecycle and concurrency, or data integrity) or a different model. For the async lifecycle and concurrency lens, use TLA-ts model checking per [model-checking.md](model-checking.md) with one worker per subsystem. Merge candidates additively without discarding earlier passes.
 
 ## Phase 3: Adversarial revalidation
 
 Run a fresh read-only revalidation pass over all candidate findings in one worker, working through them by subsystem, to eliminate false positives and overstated severities:
 
-1. **Re-read the source and callers.** Verify the candidate against the actual files on disk, including unchanged middleware, wrappers, boundary validators, database constraints, and recent git history.
+1. **Re-read the source and callers.** Verify the candidate against the actual files on disk, including unchanged middleware, wrappers, boundary validators, database constraints, and recent git history. For model-checking traces, confirm every action step and environment assumption in source before marking `true-positive`.
 2. **Apply the threat-model gate.** Discard or downgrade theoretical edge cases (such as polynomial ReDoS on tiny local inputs) and issues already accepted by the project's threat brief.
 3. **Assign a verdict to every candidate:**
    - `true-positive`: confirmed bug on the reviewed snapshot with reachable trigger and concrete impact.

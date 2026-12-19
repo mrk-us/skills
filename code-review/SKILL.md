@@ -48,6 +48,7 @@ Review against the rules the author works to. They live in [implement](../implem
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Security and trust boundaries                                       | [security.md](../implement/references/security.md), on every review                           |
 | State, lifecycle, concurrency, compatibility, and release contracts | [Common failures](../implement/SKILL.md#common-failures) |
+| Concurrency and multi-actor protocols                               | [model-checking.md](references/model-checking.md), when triggered |
 | Implicit state machines                                             | [State machines](../implement/SKILL.md#state-machines) |
 | Types                                                               | [Types](../implement/SKILL.md#types), plus [typescript-best-practices.md](../implement/references/typescript-best-practices.md) for `.ts` and `.tsx` files |
 | Validation and trust inside the system                              | [Boundaries](../implement/SKILL.md#boundaries) |
@@ -67,7 +68,10 @@ A bug is a concrete failure: a trigger, an affected path, and a wrong result. Ho
 
 ### Code quality
 
-A code quality finding is a place where the change breaks a rule in the standard without a demonstrated failure, such as a comment that justifies the change, an implicit state machine, a test pinned to internals, or a guard no boundary requires. Check every comment and every piece of mutable state the change adds. Cite the rule and the line. Report only what the change introduced or extended, only rules written in the standard, and nothing the repository's type checker or lint already enforces.
+A code quality finding is a place where the change breaks a rule in the standard without a demonstrated failure, such as a comment that restates a signature or justifies the change, an implicit or half-explicit state machine, a test pinned to internals, or a guard no boundary requires. Cite the rule and the line. Report only what the change introduced or extended, only rules written in the standard, and nothing the repository's type checker or lint already enforces.
+
+- **Comments (including JSDoc):** inspect every added `//`, `/* */`, and `/** */` block on constants, types, interfaces, fields, and functions. Existing JSDoc density in the repository does not exempt new code from the no-comments-by-default rule. Flag every added comment or JSDoc block that restates a name, type, signature, or behavior visible in code, or that justifies a decision; keep only concise notes on genuinely non-obvious invariants or external constraints.
+- **Mutable state inventory:** list every `let`, mutable field, `Map`, `Set`, timer, promise handle, and `AbortController` the diff adds or modifies, including in follow-up repair commits. Check every item against five red flags: parallel booleans beside a union or handle (`closed`, `released`, `loading`), nullable phase sentinels (`closeAt: number | null`, `failed: boolean | null`, `worker: Worker | null`, `cancel: (() => void) | null`), paired maps or sets tracking one lifecycle in two places, cleanup handles held outside the variant that owns them, and unguarded async drains or retries that do not verify the current phase or token on settlement. Flag both fully implicit state machines and half-explicit unions.
 
 ## Stage 4: Validate findings and assign severity
 
@@ -75,7 +79,7 @@ For each candidate bug:
 
 1. Establish the trigger, affected execution path, expected behavior, actual consequence, and relevant file locations.
 2. Check whether the issue is handled elsewhere, including unchanged middleware, callers, boundary validation, or database constraints.
-3. Inspect existing tests and run a focused reproduction or check when it materially improves confidence. Use the actual pinned dependency or its source when the claim depends on library behavior.
+3. Inspect existing tests and run a focused reproduction or check when it materially improves confidence. For a suspected multi-actor interleaving, follow [model-checking.md](references/model-checking.md) to confirm or rule it out. Use the actual pinned dependency or its source when the claim depends on library behavior.
 4. Respect source visibility: when a decisive control lives outside the repository, such as deployment config, proxy policy, provider settings, or production data counts, do not assume it is present or absent. Record the exact missing fact and a safe owner check as a verification gap.
 5. Check affected consumers before suggesting the smallest source change that enforces the missing invariant at the last trusted decision point.
 6. Search the scope for other instances of the same mistake, such as the same missing check or misuse of one API in sibling handlers. Group every instance under one finding ID, even when each needs its own edit, so one repair round can close the whole class.
