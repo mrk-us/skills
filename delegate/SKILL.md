@@ -5,6 +5,8 @@ description: Start a worker or subagent for a bounded assignment when the user s
 
 # Delegate
 
+When acting as the [project orchestrator](../orchestrate/SKILL.md), route the request to its task thread and pass along the request for workers. Only the task owner launches and collects those workers.
+
 When invoked directly, hand the named task to a worker and return its result in the current conversation. Resolve "this" from the preceding request. If there is no identifiable assignment, ask what to delegate. A question or quotation about delegation does not start a worker.
 
 1. Use one worker for one deliverable. Split independent deliverables when parallel work helps and the request permits it. Keep dependent work in order and respect the user's limit on workers.

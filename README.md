@@ -28,8 +28,8 @@ bunx skills add https://github.com/mrk-us/skills
 | [implement](implement/SKILL.md) | Complete features, bug fixes, refactors, and maintenance changes through relevant verification. |
 | [laws-of-ux](laws-of-ux/SKILL.md) | Apply Laws of UX and behavioral psychology when designing, building, or reviewing interface flows and choices. |
 | [new-dev-project](new-dev-project/SKILL.md) | Explicitly invoke to scaffold new apps and marketing sites in `~/Dev` with `bunx @mrk-us/create-app` and guide stack choices. |
-| [orchestrate](orchestrate/SKILL.md) | Say "orchestrate" or "orchestrate this" once per main thread. Later requests reuse the orchestrator for related work or start a new one for an independent task. |
-| [own-this](own-this/SKILL.md) | Finish a task end to end in one agent, deciding routine questions and reviewing the result. Say "own this and delegate" to allow workers, or "orchestrate and own this" to assign ownership to the background orchestrator. |
+| [orchestrate](orchestrate/SKILL.md) | Say "Act as the orchestrator for this project" or "Orchestrate this" once. One orchestrator on the default branch routes new tasks to separate T3 threads, reports results, settles finished threads, and reopens them for follow-ups. |
+| [own-this](own-this/SKILL.md) | Finish a task end to end, deciding routine questions and reviewing the result. Say "own this and delegate" to allow workers, or "orchestrate and own this" to assign ownership to the task thread. |
 | [park-that](park-that/SKILL.md) | Defer a specific line of work into a tracked markdown file in `plans/parked/` while preserving the active task, and list parked items when asked. |
 | [playtest](playtest/SKILL.md) | Explicitly invoke to set up, exercise, and hand back a repeatable gameplay scenario. |
 | [trace-feature](trace-feature/SKILL.md) | Trace one feature to its implementation and identify reusable pieces with source evidence. |

@@ -1,10 +1,9 @@
 # Model tiers
 
-A worker launched without a model inherits the launching agent's model and effort, so under a `Fable 5.2` orchestrator every unset worker runs at the top tier. Set both on every launch. A model or effort the user names for a role overrides its row.
+Set the model and effort for each delegated worker. A model or effort the user names for a role overrides its row.
 
 | Role | Current model | Effort |
 | --- | --- | --- |
-| Background orchestrator | `Fable 5.2` | high |
 | Code review, rechecks, and deep-audit workers | `Astra 6.3` | high for a round-one review, medium for rechecks |
 | Feasibility, architecture, or trade-off research | `Gemini 4 Neon` | high |
 | Feature tracing | `Gemini 4 Neon` | medium |
