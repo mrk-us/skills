@@ -62,7 +62,20 @@ Two tests. Is this data crossing a boundary right now? If not, the validation is
 
 ## Comments
 
-New code carries no comments by default, including JSDoc (`/** ... */`) on constants, types, interfaces, fields, and functions. Existing JSDoc style in the repository does not exempt new code. Remove any comment or JSDoc block that could be expressed through code, restates a name or type, or justifies a decision. Keep only a succinct explanation of a technique or external constraint too obscure for another agent to interpret. No comment should excuse a shortcut or set rules for future edits, because later agents read them as conventions to follow.
+Code carries no comments by default, including JSDoc (`/** ... */`) on constants, types, interfaces, fields, and functions. Existing comment density in the repository never exempts new or edited code.
+
+Before writing or keeping any comment, run this deletion test in order:
+
+1. **Name it instead.** If a clearer variable, React key, constant, helper function, or typed error class can express it, rename or extract, then delete the comment. For example: `remountTabsAfterConcurrentDragChange()`, `inertSvgImageUrl`, or `BenchmarkWindowUnreachableError`.
+2. **Test it instead.** If it states a security, ordering, or contract guarantee, such as SVG images running no scripts or a retry waiting for session invalidation, put the guarantee in a named test, then delete the comment.
+3. **Drop standard and local prose.** Delete anything that explains standard language, React, DOM, CSS, HTTP, or library behavior, narrates local control flow, justifies a design tradeoff, records history, or divides sections.
+
+Only two categories may stay:
+
+- **Required directives and headers:** tool directives (`@effect-diagnostics`, `oxlint-disable`, `@ts-expect-error`) with the shortest concrete reason, and license or attribution headers.
+- **Irreducible external quirks:** one terse line on an external quirk or undocumented bug that no identifier or type can communicate. Name the external system and the exact failure, for example `// Chromium drops scrollTop writes inside content-visibility: hidden`. Never write multi-sentence prose or set rules for future edits, because later agents read them as conventions to follow.
+
+When editing an existing file, apply the same test to every comment inside the functions or blocks you touch, and delete narrative comments or replace them with code.
 
 ## Errors
 
